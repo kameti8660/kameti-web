@@ -1,0 +1,5792 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muumini Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy: #101c35;
+    --navy-light: #1b2a49;
+    --blue: #315efb;
+    --gold: #d7ad62;
+    --bg: #f5f7fb;
+    --white: #ffffff;
+    --text: #17243b;
+    --muted: #8490a5;
+    --border: #e9edf4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 265px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--navy);
+    color: white;
+    padding: 25px 17px;
+    z-index: 1000;
+    transition: .3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 8px 30px;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: white;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
+}
+
+.brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    color: #a8b4ca;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+.menu-label {
+    font-size: 10px;
+    color: #71819d;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 28px 12px 12px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 13px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    color: #aebbd0;
+    cursor: pointer;
+    transition: .2s;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.nav-item:hover {
+    background: #ffffff10;
+    color: white;
+}
+
+.nav-item.active {
+    background: linear-gradient(100deg,#315efb,#2449cb);
+    color: white;
+    box-shadow: 0 5px 15px #315efb35;
+}
+
+.nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: -17px;
+    width: 4px;
+    height: 25px;
+    background: var(--gold);
+    border-radius: 0 5px 5px 0;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #ffffff15;
+    padding-top: 18px;
+}
+
+.help-card {
+    background: #ffffff0b;
+    border: 1px solid #ffffff12;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.help-card i {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.help-card h4 {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.help-card p {
+    font-size: 10px;
+    color: #9ba9bf;
+    line-height: 1.6;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 265px;
+    min-height: 100vh;
+    transition: .3s ease;
+}
+
+.main.expanded {
+    margin-left: 0;
+}
+
+/* HEADER */
+
+.topbar {
+    height: 76px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.toggle {
+    border: 0;
+    background: #f3f5fa;
+    color: #35445f;
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.page-heading {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.notification {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    background: #f4f6fa;
+    display: grid;
+    place-items: center;
+    color: #52617a;
+    position: relative;
+    cursor: pointer;
+}
+
+.notification::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #ef5555;
+    border-radius: 50%;
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    border: 1px solid white;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e7ecfb;
+    color: #315efb;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.profile-info strong {
+    display: block;
+    font-size: 12px;
+}
+
+.profile-info small {
+    color: var(--muted);
+    font-size: 10px;
+    display: block;
+    margin-top: 4px;
+}
+
+/* CONTENT */
+
+.content {
+    padding: 32px 35px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 27px;
+    gap: 15px;
+}
+
+.welcome h1 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+.date-box {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #596780;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(110deg,#142545,#263e6c);
+    border-radius: 16px;
+    padding: 30px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid #ffffff17;
+    border-radius: 50%;
+    right: 40px;
+    top: -110px;
+    box-shadow: 0 0 0 35px #ffffff08,
+                0 0 0 70px #ffffff05;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero span {
+    color: #e7c98e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h2 {
+    font-size: 22px;
+    margin: 13px 0 9px;
+}
+
+.hero p {
+    font-size: 12px;
+    color: #c0cbe0;
+    line-height: 1.7;
+    max-width: 420px;
+}
+
+/* STATISTICS */
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 28px 0 16px;
+}
+
+.section-title h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.section-title small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    transition: .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #1425450b;
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.gold { background:#fbf3e5;color:#c29142; }
+.blue { background:#edf1ff;color:#315efb; }
+.green { background:#e9f8f0;color:#21a568; }
+.purple { background:#f2edff;color:#8855d7; }
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    margin-top: 7px;
+}
+
+/* LOWER CONTENT */
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.announcement {
+    display: flex;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.announcement:last-child {
+    border-bottom: 0;
+}
+
+.announcement-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #edf1ff;
+    color: var(--blue);
+    border-radius: 10px;
+}
+
+.announcement h4 {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.announcement p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.announcement small {
+    color: #a0aabe;
+    font-size: 9px;
+    display: block;
+    margin-top: 7px;
+}
+
+/* QUICK LINKS */
+
+.quick-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.quick-link:last-child {
+    border: 0;
+}
+
+.quick-link span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.quick-link i:first-child {
+    color: var(--blue);
+    margin-right: 10px;
+}
+
+.quick-link i:last-child {
+    color: #aab3c2;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #9ba5b6;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+.overlay {
+    display: none;
+}
+
+@media(max-width:1100px) {
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 15px;
+    }
+
+    .top-right {
+        gap: 12px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .content {
+        padding: 23px 15px;
+    }
+
+    .welcome h1 {
+        font-size: 19px;
+    }
+
+    .date-box {
+        display: none;
+    }
+
+    .hero {
+        padding: 25px 20px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+
+    .stats {
+        gap: 11px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+    }
+
+    .lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #08152c80;
+        z-index: 900;
+    }
+}
+
+@media(max-width:380px) {
+    .logo { font-size: 12px; }
+    .stat-card h2 { font-size: 18px; }
+}
+
+
+/* MEMBER PROFILE */
+
+.profile-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-hero {
+    background: linear-gradient(120deg,#142545,#315efb);
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-photo {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    border: 4px solid #ffffff55;
+    object-fit: cover;
+    background: #fff;
+}
+
+.profile-hero h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.profile-hero p {
+    font-size: 12px;
+    color: #dbe5ff;
+}
+
+.profile-section {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.profile-section-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #243b63;
+    padding-bottom: 15px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #edf0f5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-section-title i {
+    color: #315efb;
+    font-size: 16px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 22px;
+}
+
+.profile-field small {
+    display: block;
+    color: #8994a7;
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+.profile-field strong {
+    display: block;
+    color: #26344d;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.profile-action {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.profile-btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    background: #315efb;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-empty {
+    color: #8994a7;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .profile-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 12px;
+    }
+
+    .profile-section {
+        padding: 17px;
+    }
+
+    .profile-hero {
+        padding: 18px;
+    }
+
+    .profile-photo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .profile-hero h2 {
+        font-size: 16px;
+    }
+}
+
+
+/* SADAKA DASHBOARD */
+
+.sadaka-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.sadaka-welcome h1 {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.sadaka-welcome p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.sadaka-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.sadaka-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.sadaka-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.sadaka-card-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 17px;
+}
+
+.sadaka-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.sadaka-card h2 {
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+.sadaka-filter {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.sadaka-filter-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.sadaka-filter-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 13px;
+    align-items: end;
+}
+
+.sadaka-filter-group label {
+    display: block;
+    font-size: 10px;
+    color: #758198;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.sadaka-filter-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.sadaka-filter-group input:focus {
+    border-color: var(--blue);
+}
+
+.sadaka-filter-btn {
+    padding: 12px 18px;
+    background: #315efb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sadaka-filter-btn.reset {
+    background: #edf1ff;
+    color: #315efb;
+}
+
+.sadaka-filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.sadaka-table-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.sadaka-table-header {
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sadaka-table-header h3 {
+    font-size: 14px;
+}
+
+.sadaka-table-header p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.sadaka-count {
+    background: #edf1ff;
+    color: #315efb;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.sadaka-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.sadaka-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.sadaka-table th {
+    background: #f8f9fc;
+    color: #78849a;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: left;
+    padding: 15px 18px;
+    white-space: nowrap;
+}
+
+.sadaka-table td {
+    padding: 16px 18px;
+    border-top: 1px solid #f0f2f6;
+    font-size: 11px;
+    color: #39465d;
+    white-space: nowrap;
+}
+
+.sadaka-table tbody tr:hover {
+    background: #fafbfe;
+}
+
+.sadaka-amount {
+    font-weight: 700;
+    color: #243b63;
+}
+
+.sadaka-status {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.sadaka-status.complete {
+    background: #e8f8ef;
+    color: #17985c;
+}
+
+.sadaka-status.pending {
+    background: #fff4e5;
+    color: #c38323;
+}
+
+.sadaka-empty {
+    text-align: center !important;
+    padding: 30px !important;
+    color: #8994a7 !important;
+}
+
+@media(max-width:768px) {
+    .sadaka-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sadaka-filter-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .sadaka-filter-actions {
+        width: 100%;
+    }
+
+    .sadaka-filter-btn {
+        flex: 1;
+    }
+
+    .sadaka-welcome h1 {
+        font-size: 19px;
+    }
+}
+
+@media(max-width:420px) {
+    .sadaka-summary {
+        grid-template-columns: 1fr;
+    }
+}
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.user-menu-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 8px;
+    color: #17243a;
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e9edff;
+    color: #3158d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 4px;
+}
+
+.user-info strong {
+    font-size: 15px;
+}
+
+.user-info span {
+    font-size: 13px;
+    color: #8993a3;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 190px;
+    background: #fff;
+    border: 1px solid #e8ebf0;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    z-index: 9999;
+}
+
+.user-dropdown.show {
+    display: block;
+}
+
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #dc3545;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+}
+
+.logout-btn:hover {
+    background: #fff0f0;
+}
+
+/* RESPONSIVE USER DROPDOWN */
+
+/* Screen kubwa */
+.user-menu-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Screen ndogo */
+@media(max-width:768px) {
+    .user-menu-trigger {
+        gap: 8px;
+        padding: 6px;
+    }
+
+    .user-avatar {
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .user-info {
+        display: none;
+    }
+
+    .user-menu-trigger i {
+        font-size: 12px;
+    }
+}
+
+
+/* =================================
+   DOCUMENTS PAGE
+================================= */
+
+.document-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.document-welcome h1 {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.document-welcome p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.document-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.document-stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.document-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.document-stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.document-stat small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.document-stat h2 {
+    font-size: 24px;
+    margin-top: 7px;
+}
+
+.document-tools {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.document-tools h3 {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.document-search {
+    position: relative;
+    margin-bottom: 17px;
+}
+
+.document-search i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #929caf;
+}
+
+.document-search input {
+    width: 100%;
+    padding: 13px 14px 13px 42px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.document-search input:focus {
+    border-color: var(--blue);
+}
+
+.document-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.document-filter {
+    border: 1px solid var(--border);
+    background: white;
+    color: #758198;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.document-filter:hover,
+.document-filter.active {
+    background: #edf1ff;
+    border-color: #dce4ff;
+    color: var(--blue);
+}
+
+.document-list-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.document-list-header {
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.document-list-header h3 {
+    font-size: 14px;
+}
+
+.document-list-header p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.document-count {
+    background: #edf1ff;
+    color: var(--blue);
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.document-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #f0f2f6;
+    transition: .2s;
+}
+
+.document-item:last-child {
+    border-bottom: none;
+}
+
+.document-item:hover {
+    background: #fafbfe;
+}
+
+.document-file-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.document-file-icon.pdf {
+    background: #fff0f0;
+    color: #dc4545;
+}
+
+.document-file-icon.word {
+    background: #edf1ff;
+    color: #315efb;
+}
+
+.document-file-icon.image {
+    background: #f2edff;
+    color: #8855d7;
+}
+
+.document-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.document-info h4 {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.document-info p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 7px;
+}
+
+.document-status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.document-status.approved {
+    background: #e8f8ef;
+    color: #17985c;
+}
+
+.document-status.pending {
+    background: #fff4e5;
+    color: #c38323;
+}
+
+.document-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.document-action {
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 8px;
+    color: #66748b;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.document-action:hover {
+    background: #edf1ff;
+    color: var(--blue);
+    border-color: #dce4ff;
+}
+
+.document-empty {
+    padding: 45px 15px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.document-empty i {
+    font-size: 35px;
+    margin-bottom: 13px;
+    color: #c4ccda;
+}
+
+.document-empty h3 {
+    font-size: 13px;
+    color: #536078;
+    margin-bottom: 7px;
+}
+
+.document-empty p {
+    font-size: 11px;
+}
+
+.document-note {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #edf1ff;
+    border: 1px solid #dce4ff;
+    border-radius: 11px;
+    padding: 16px;
+}
+
+.document-note i {
+    color: var(--blue);
+    margin-top: 2px;
+}
+
+.document-note h4 {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.document-note p {
+    font-size: 10px;
+    color: #64718a;
+    line-height: 1.6;
+}
+
+@media(max-width:768px) {
+    .document-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .document-welcome h1 {
+        font-size: 19px;
+    }
+
+    .document-item {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .document-file-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    .document-actions {
+        gap: 5px;
+    }
+
+    .document-action {
+        width: 31px;
+        height: 31px;
+    }
+}
+
+@media(max-width:420px) {
+    .document-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .document-list-header {
+        padding: 16px;
+    }
+
+    .document-info h4 {
+        font-size: 11px;
+    }
+}
+
+
+
+/* =====================================
+   MEMBER SMS CHAT
+===================================== */
+
+.member-chat {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    height: 680px;
+    min-height: 550px;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(20, 35, 60, .05);
+}
+
+.chat-sidebar {
+    border-right: 1px solid #e9edf2;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+}
+
+.chat-sidebar-head {
+    padding: 22px 18px 15px;
+}
+
+.chat-sidebar-head h3 {
+    margin: 0 0 5px;
+    font-size: 19px;
+    color: #172033;
+}
+
+.chat-sidebar-head p {
+    margin: 0;
+    font-size: 12px;
+    color: #8993a4;
+}
+
+.chat-search {
+    margin: 12px 15px;
+    position: relative;
+}
+
+.chat-search i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9aa4b2;
+}
+
+.chat-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 12px 12px 38px;
+    border: 1px solid #e7ebf0;
+    border-radius: 10px;
+    outline: none;
+    background: #f7f9fc;
+    font-size: 13px;
+}
+
+.chat-search input:focus {
+    border-color: #3975d7;
+    background: #fff;
+}
+
+.chat-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.chat-contact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f3f6;
+    transition: .2s;
+}
+
+.chat-contact:hover {
+    background: #f7f9fc;
+}
+
+.chat-contact.active {
+    background: #edf4ff;
+    border-left: 3px solid #2874df;
+}
+
+.chat-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e9f1ff;
+    color: #2868c7;
+    font-size: 17px;
+}
+
+.chat-contact-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.chat-contact-info strong {
+    display: block;
+    font-size: 13px;
+    color: #202b3c;
+    margin-bottom: 5px;
+}
+
+.chat-contact-info small {
+    display: block;
+    color: #8a94a4;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-contact-meta {
+    text-align: right;
+    font-size: 10px;
+    color: #9aa3b1;
+}
+
+.chat-unread {
+    display: inline-grid;
+    place-items: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    margin-top: 7px;
+    border-radius: 20px;
+    background: #2874df;
+    color: white;
+    font-size: 10px;
+}
+
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #f7f9fc;
+}
+
+.chat-window-head {
+    min-height: 72px;
+    box-sizing: border-box;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border-bottom: 1px solid #e9edf2;
+}
+
+.chat-window-head .chat-avatar {
+    width: 42px;
+    height: 42px;
+}
+
+.chat-person-name {
+    flex: 1;
+}
+
+.chat-person-name strong {
+    display: block;
+    color: #202b3c;
+    font-size: 14px;
+}
+
+.chat-person-name small {
+    display: block;
+    color: #8993a4;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.chat-online-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #24b47e;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.chat-date-label {
+    align-self: center;
+    background: #e9eef5;
+    color: #7e8999;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin-bottom: 8px;
+}
+
+.chat-message {
+    max-width: 72%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-message.sent {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.chat-message.received {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.chat-bubble {
+    padding: 12px 15px;
+    border-radius: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.sent .chat-bubble {
+    background: #2874df;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-message.received .chat-bubble {
+    background: #fff;
+    color: #344054;
+    border: 1px solid #e9edf2;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-message-time {
+    font-size: 10px;
+    color: #9aa3b1;
+    margin: 5px 4px 0;
+}
+
+.chat-sender-name {
+    font-size: 10px;
+    color: #738096;
+    margin: 0 4px 5px;
+}
+
+.chat-compose {
+    padding: 15px 18px;
+    background: #fff;
+    border-top: 1px solid #e9edf2;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.chat-compose textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    max-height: 110px;
+    min-height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #e5eaf0;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 13px 15px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.chat-compose textarea:focus {
+    border-color: #2874df;
+    background: #fff;
+}
+
+.chat-send-btn {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 12px;
+    background: #2874df;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.chat-send-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.chat-empty {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: #8993a4;
+    padding: 25px;
+}
+
+.chat-empty i {
+    font-size: 42px;
+    color: #c7d5e8;
+    margin-bottom: 15px;
+}
+
+.chat-empty strong {
+    color: #344054;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.chat-empty p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+    .member-chat {
+        grid-template-columns: 1fr;
+        height: 680px;
+    }
+
+    .chat-sidebar {
+        display: none;
+    }
+
+    .member-chat.show-conversation .chat-sidebar {
+        display: none;
+    }
+
+    .chat-message {
+        max-width: 88%;
+    }
+}
+
+/* MOBILE CHAT NAVIGATION FIX */
+
+@media (max-width: 850px) {
+
+    .member-chat {
+        display: flex;
+        flex-direction: column;
+        height: 680px;
+        min-height: 500px;
+    }
+
+    /* Orodha ya watu ionekane kwanza */
+    .member-chat .chat-sidebar {
+        display: flex !important;
+        width: 100%;
+        height: 100%;
+        border-right: none;
+    }
+
+    /* Mazungumzo yafichwe mpaka mtu achaguliwe */
+    .member-chat .chat-window {
+        display: none;
+        width: 100%;
+        height: 100%;
+    }
+
+    .member-chat.has-active-chat .chat-sidebar {
+        display: none !important;
+    }
+
+    .member-chat.has-active-chat .chat-window {
+        display: flex;
+    }
+
+    .chat-back-btn {
+        display: flex !important;
+    }
+
+    .chat-message {
+        max-width: 88%;
+    }
+}
+
+.chat-back-btn {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #edf4ff;
+    color: #2874df;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+/* =================================
+   MATANGAZO PAGE
+================================= */
+
+.announcement-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.announcement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.announcement-header h2 {
+    margin: 0 0 5px;
+    color: var(--text);
+    font-size: 23px;
+}
+
+.announcement-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.announcement-header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.announcement-btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: .2s;
+}
+
+.announcement-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.announcement-primary:hover {
+    background: #234bd6;
+}
+
+.announcement-finance-btn {
+    background: var(--navy);
+    color: white;
+}
+
+.announcement-finance-btn i {
+    color: var(--gold);
+}
+
+.announcement-finance-btn:hover {
+    background: var(--navy-light);
+}
+
+.announcement-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.announcement-stat {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+}
+
+.announcement-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.announcement-stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: #edf2ff;
+    color: var(--blue);
+    font-size: 16px;
+}
+
+.announcement-stat strong {
+    display: block;
+    color: var(--text);
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+.announcement-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.announcement-search {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+.announcement-search i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+.announcement-search input,
+.announcement-select,
+.announcement-input,
+.announcement-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    padding: 12px 13px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    color: var(--text);
+}
+
+.announcement-search input {
+    padding-left: 38px;
+}
+
+.announcement-search input:focus,
+.announcement-select:focus,
+.announcement-input:focus,
+.announcement-textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(49,94,251,.08);
+}
+
+.announcement-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.announcement-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: .2s;
+}
+
+.announcement-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(16,28,53,.07);
+}
+
+.announcement-image {
+    height: 155px;
+    background: linear-gradient(135deg, #e8edfa, #dce5f8);
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    font-size: 35px;
+    overflow: hidden;
+}
+
+.announcement-image {
+    cursor: pointer;
+}
+
+.announcement-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform .25s ease;
+}
+
+.announcement-image img:hover {
+    transform: scale(1.04);
+}
+
+.announcement-card-body {
+    padding: 17px;
+}
+
+.announcement-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.announcement-category {
+    font-size: 10px;
+    font-weight: 750;
+    color: var(--blue);
+    background: #edf2ff;
+    border-radius: 20px;
+    padding: 6px 10px;
+}
+
+.announcement-date {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.announcement-card h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.announcement-card p {
+    margin: 0;
+    color: #6e7b90;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+/* MODAL YA KUSOMA TANGAZO */
+.announcement-view-modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0, 0, 0, .78);
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.announcement-view-content {
+    position: relative;
+    background: #fff;
+    width: 100%;
+    max-width: 850px;
+    max-height: 92vh;
+    margin: auto;
+    border-radius: 16px;
+    overflow-y: auto;
+}
+
+.announcement-view-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: #222;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+.announcement-view-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    background: #111;
+    display: block;
+}
+
+.announcement-view-body {
+    padding: 25px;
+}
+
+.announcement-view-body h2 {
+    margin: 12px 0;
+    font-size: 24px;
+}
+
+.announcement-view-body small {
+    color: #777;
+}
+
+.announcement-view-body p {
+    margin-top: 18px;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 600px) {
+    .announcement-view-modal {
+        padding: 8px;
+    }
+
+    .announcement-view-body {
+        padding: 18px;
+    }
+
+    .announcement-view-body h2 {
+        font-size: 20px;
+    }
+}
+
+.announcement-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: white;
+    border: 1px dashed #dce3ee;
+    border-radius: 15px;
+    padding: 35px 15px;
+    color: var(--muted);
+}
+
+.announcement-empty i {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* ANNOUNCEMENT FORM */
+
+.announcement-form-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.announcement-form-panel h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: var(--text);
+}
+
+.announcement-form-panel > p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 20px;
+}
+
+.announcement-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.announcement-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.announcement-form-group.full {
+    grid-column: 1 / -1;
+}
+
+.announcement-form-group label {
+    color: #43516a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.announcement-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.announcement-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.announcement-cancel {
+    background: #f0f2f6;
+    color: #59677d;
+}
+
+/* =================================
+   FINANCIAL REPORT
+================================= */
+
+.finance-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.finance-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.finance-topbar h2 {
+    margin: 0 0 5px;
+    color: var(--text);
+    font-size: 22px;
+}
+
+.finance-topbar p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.finance-back-btn {
+    background: #edf2ff;
+    color: var(--blue);
+}
+
+.finance-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+}
+
+.finance-filters .announcement-select {
+    flex: 1;
+    min-width: 130px;
+}
+
+.finance-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.finance-stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+}
+
+.finance-stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.finance-stat strong {
+    display: block;
+    margin-top: 10px;
+    color: var(--text);
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.finance-stat.income strong {
+    color: #15945b;
+}
+
+.finance-stat.expense strong {
+    color: #d34b4b;
+}
+
+.finance-stat.balance {
+    background: linear-gradient(120deg, #101c35, #1d3765);
+}
+
+.finance-stat.balance span {
+    color: #cbd5e7;
+}
+
+.finance-stat.balance strong {
+    color: #e5bd78;
+}
+
+.finance-table-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.finance-table-panel h3 {
+    margin: 0 0 15px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.finance-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+.finance-table th,
+.finance-table td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.finance-table th {
+    background: #f7f9fc;
+    color: #66748a;
+    font-weight: 700;
+}
+
+.finance-table td {
+    color: var(--text);
+}
+
+.finance-note {
+    background: #fff8eb;
+    color: #8b672d;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media(max-width: 750px) {
+    .announcement-list {
+        grid-template-columns: 1fr;
+    }
+
+    .announcement-summary,
+    .finance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 520px) {
+    .announcement-summary,
+    .finance-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .announcement-stat,
+    .finance-stat {
+        padding: 13px;
+    }
+
+    .announcement-stat strong,
+    .finance-stat strong {
+        font-size: 18px;
+    }
+
+    .announcement-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .announcement-form-group.full {
+        grid-column: auto;
+    }
+
+    .announcement-header {
+        align-items: flex-start;
+    }
+
+    .announcement-header-actions {
+        width: 100%;
+    }
+
+    .announcement-header-actions button {
+        flex: 1;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+    <img src="logo.png" alt="Logo ya KKKT KAMETI">
+</div>
+        <div>
+            <div class="brand-name">KKKT KAMETI</div>
+            <small>UKURASA WA MUUMINI</small>
+        </div>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <div class="nav-item active" onclick="navigate('Dashboard',this)">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </div>
+    
+    <div class="nav-item" onclick="navigate('Wasifu Wangu',this)">
+    <i class="fa-solid fa-user-circle"></i>
+    <span>Wasifu Wangu</span>
+</div>
+
+    <div class="nav-item" onclick="navigate('Sadaka',this)">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+        <span>Sadaka</span>
+    </div>
+
+    <div class="nav-item" onclick="navigate('Document',this)">
+        <i class="fa-solid fa-folder-open"></i>
+        <span>Document</span>
+    </div>
+
+    <div class="nav-item" onclick="navigate('Mawasiliano',this)">
+        <i class="fa-solid fa-address-book"></i>
+        <span>Mawasiliano</span>
+    </div>
+
+    <div class="nav-item" onclick="navigate('Matangazo',this)">
+        <i class="fa-solid fa-bullhorn"></i>
+        <span>Matangazo</span>
+    </div>
+
+    <div class="sidebar-bottom">
+        <div class="help-card">
+            <i class="fa-solid fa-headset"></i>
+            <h4>Unahitaji msaada?</h4>
+            <p>Wasiliana na uongozi wa kanisa kwa msaada zaidi.</p>
+            <P>+255 694 318 660</P>
+        </div>
+    </div>
+
+</aside>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <div class="top-left">
+            <button class="toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="page-heading" id="pageTitle">
+                Dashboard
+            </div>
+        </div>
+
+        <div class="top-right">
+
+            <div class="notification">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+
+            <div class="profile">
+                <div class="user-menu" id="userMenu">
+
+    <button class="user-menu-trigger"
+            onclick="toggleUserMenu(event)">
+
+        <div class="user-avatar" id="portalUserAvatar"></div>
+
+        <div class="user-info">
+            <strong id="portalUserName"></strong>
+            <span>Msharika</span>
+        </div>
+
+        <i class="fa-solid fa-chevron-down"></i>
+    </button>
+
+    <div class="user-dropdown" id="userDropdown">
+
+        <button class="logout-btn" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log Out
+        </button>
+
+    </div>
+
+</div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content" id="pageContent">
+
+        <div class="welcome">
+            <div>
+                <h1 id="portalWelcomeTitle">Karibu,</h1>
+                <p>Huu ni muhtasari wa taarifa zako za kanisa.</p>
+            </div>
+            <div class="date-box">
+                <i class="fa-regular fa-calendar"></i>
+                Member Portal
+            </div>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="hero-content">
+                <span>WELCOME TO YOUR CHURCH</span>
+                <h2>Karibu katika familia ya Mungu.</h2>
+                <p>
+                    Endelea kukua katika imani, kushiriki huduma
+                    na kuwa sehemu ya maendeleo ya kanisa.
+                </p>
+            </div>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="section-title">
+            <h3>Muhtasari wa Akaunti</h3>
+            <small>Member overview</small>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon gold">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <i class="fa-solid fa-ellipsis" style="color:#aab3c2"></i>
+                </div>
+                <small>Jumla ya Sadaka</small>
+                <h2 id="dashboardSadakaTotal">TSh 0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <i class="fa-solid fa-ellipsis" style="color:#aab3c2"></i>
+                </div>
+                <small>Documents</small>
+                <h2 id="dashboardDocumentsCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <i class="fa-solid fa-ellipsis" style="color:#aab3c2"></i>
+                </div>
+                <small>Matangazo Mapya</small>
+                <h2 id="dashboardAnnouncementsCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <i class="fa-solid fa-ellipsis" style="color:#aab3c2"></i>
+                </div>
+                <small>Matukio</small>
+                <h2 id="dashboardEventsCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-comment-dots"></i>
+                    </div>
+                    <i class="fa-solid fa-ellipsis" style="color:#aab3c2"></i>
+                </div>
+                <small>SMS Mpya</small>
+                <h2 id="dashboardSmsCount">0</h2>
+            </div>
+        </div>
+
+        <!-- LOWER SECTION -->
+        <div class="lower-grid">
+
+            <section class="panel">
+                <div class="panel-title">Matangazo ya Kanisa</div>
+
+                <div class="announcement">
+                    <div class="announcement-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <h4>Karibu kwenye Member Portal</h4>
+                        <p>Fuatilia taarifa na matangazo mbalimbali ya kanisa kupitia mfumo huu.</p>
+                        <small>TAARIFA ZA KANISA</small>
+                    </div>
+                </div>
+
+                <div class="announcement">
+                    <div class="announcement-icon">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <div>
+                        <h4>Ratiba za Ibada</h4>
+                        <p>Ratiba mpya za ibada zitaonekana hapa.</p>
+                        <small>RATIBA</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">Quick Access</div>
+
+                <div class="quick-link" onclick="quickNavigate('Sadaka')">
+                    <span><i class="fa-solid fa-heart"></i> Sadaka zangu</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+                <div class="quick-link" onclick="quickNavigate('Document')">
+                    <span><i class="fa-solid fa-folder"></i> Documents zangu</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+                <div class="quick-link" onclick="quickNavigate('Mawasiliano')">
+                    <span><i class="fa-solid fa-phone"></i> Mawasiliano</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+                <div class="quick-link" onclick="quickNavigate('Matangazo')">
+                    <span><i class="fa-solid fa-bullhorn"></i> Matangazo</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            Ã‚Â© 2026 Church Member Portal. All Rights Reserved.
+        </footer>
+
+    </main>
+</div>
+
+
+<script>
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const main = document.getElementById('main');
+
+// ======================================
+// 1. MENU TOGGLE
+// ======================================
+
+function toggleMenu() {
+    if (window.innerWidth <= 768) {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('show');
+    } else {
+        sidebar.classList.toggle('collapsed');
+
+        if (sidebar.classList.contains('collapsed')) {
+            sidebar.style.transform = 'translateX(-100%)';
+            main.classList.add('expanded');
+        } else {
+            sidebar.style.transform = 'translateX(0)';
+            main.classList.remove('expanded');
+        }
+    }
+}
+
+// ======================================
+// 2. NAVIGATION
+// ======================================
+
+function navigate(page, element) {
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    if (element) {
+        element.classList.add('active');
+    }
+
+    document.getElementById('pageTitle').textContent = page;
+
+    const content = document.getElementById('pageContent');
+
+    if (page === 'Dashboard') {
+        location.reload();
+        return;
+    }
+
+    // WASIFU WANGU
+    if (page === 'Wasifu Wangu') {
+        renderProfile();
+        closeMobileMenu();
+        return;
+    }
+
+    // SADAKA
+    if (page === 'Sadaka') {
+        renderSadaka();
+        closeMobileMenu();
+        return;
+    }
+
+    // DOCUMENT
+if (page === 'Document') {
+    renderDocuments();
+    closeMobileMenu();
+    return;
+}
+
+
+if (page === 'Mawasiliano') {
+    renderMawasiliano();
+    closeMobileMenu();
+    return;
+}
+
+if (page === 'Matangazo') {
+    loadMuuminiAnnouncements();
+    closeMobileMenu();
+    return;
+}
+
+
+    const pages = {
+        Document: {
+            icon: 'fa-folder-open',
+            title: 'Documents Zangu',
+            desc: 'Hapa utapata nyaraka zako muhimu.',
+            message: 'Documents za msharika zitaonekana hapa.'
+        },
+
+        Mawasiliano: {
+            icon: 'fa-address-book',
+            title: 'Mawasiliano',
+            desc: 'Wasiliana na uongozi wa kanisa.',
+            message: 'Taarifa za mawasiliano zitaonekana hapa.'
+        },
+
+        Matangazo: {
+            icon: 'fa-bullhorn',
+            title: 'Matangazo',
+            desc: 'Pata taarifa na matangazo ya kanisa.',
+            message: 'Matangazo mapya ya kanisa yataonekana hapa.'
+        }
+    };
+
+    const data = pages[page];
+
+    if (!data) return;
+
+    content.innerHTML = `
+        <div class="welcome">
+            <div>
+                <h1>${data.title}</h1>
+                <p>${data.desc}</p>
+            </div>
+        </div>
+
+        <div class="panel" style="padding:40px 20px;text-align:center">
+            <div style="font-size:38px;color:#315efb;margin-bottom:18px">
+                <i class="fa-solid ${data.icon}"></i>
+            </div>
+
+            <h3 style="margin-bottom:10px">${data.title}</h3>
+
+            <p style="font-size:12px;color:#8490a5">
+                ${data.message}
+            </p>
+        </div>
+    `;
+
+    closeMobileMenu();
+}
+
+function closeMobileMenu() {
+    if (window.innerWidth <= 768) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+    }
+}
+
+function quickNavigate(page) {
+    const item = [...document.querySelectorAll('.nav-item')]
+        .find(el => el.innerText.trim() === page);
+
+    if (item) {
+        navigate(page, item);
+    }
+}
+
+// ======================================
+// 3. DATA ZA MSHAIRIKA
+// ======================================
+
+let memberData = {};
+function showValue(value) {
+    return value !== undefined && value !== null && value !== ""
+        ? String(value)
+        : "Haijawekwa";
+}
+
+function profileField(label, value) {
+    return `
+        <div class="profile-field">
+            <small>${label}</small>
+            <strong>${showValue(value)}</strong>
+        </div>
+    `;
+}
+
+function profileSection(number, title, icon, fields) {
+    return `
+        <section class="profile-section">
+            <div class="profile-section-title">
+                <i class="fa-solid ${icon}"></i>
+                ${number}. ${title}
+            </div>
+
+            <div class="profile-grid">
+                ${fields}
+            </div>
+        </section>
+    `;
+}
+
+// ======================================
+// 4. WASIFU WANGU
+// ======================================
+
+function renderProfile() {
+    const m = memberData || {};
+
+    // Kusaidia majina ya camelCase na snake_case
+    const get = (camel, snake) => m[camel] ?? m[snake] ?? "";
+
+    const firstName = get("firstName", "first_name");
+    const middleName = get("middleName", "middle_name");
+    const lastName = get("lastName", "last_name");
+
+    const fullName = [firstName, middleName, lastName]
+        .filter(Boolean)
+        .join(" ");
+
+    const children = m.childrenList || m.children || [];
+    const certificates = m.certificatesList || m.certificates || [];
+
+    const photo = "https://placehold.co/200x200/e8edf7/315efb?text=PHOTO";
+
+    let childrenHTML = "";
+
+    if (children.length) {
+        childrenHTML = children.map((child, index) => `
+            <div class="profile-field">
+                <small>Mtoto ${index + 1}</small>
+                <strong>${showValue(child.name || child.fullName)}</strong>
+
+                <small>Tarehe ya kuzaliwa</small>
+                <strong>${showValue(child.dob || child.dateOfBirth)}</strong>
+            </div>
+        `).join("");
+    } else {
+        childrenHTML = profileField("Watoto", "Hakuna taarifa");
+    }
+
+    let certificatesHTML = "";
+
+    if (certificates.length) {
+        certificatesHTML = certificates.map((cert, index) => `
+            <div class="profile-field">
+                <small>Cheti ${index + 1}</small>
+                <strong>${showValue(cert.name || cert.desc)}</strong>
+
+                <small>Namba ya cheti</small>
+                <strong>${showValue(cert.number || cert.no)}</strong>
+            </div>
+        `).join("");
+    } else {
+        certificatesHTML = profileField(
+            "Vyeti vingine",
+            "Hakuna taarifa"
+        );
+    }
+
+    const maritalStatus = get("maritalStatus", "marital_status");
+
+    const spouseFields =
+        maritalStatus === "Ameoa/Ameolewa"
+            ? profileField("Jina la Mwenza", get("spouseName", "spouse_name")) +
+              profileField("Simu ya Mwenza", get("spousePhone", "spouse_phone"))
+            : "";
+
+    const baptized = get("isBaptized", "is_baptized");
+    const confirmed = get("isConfirmed", "is_confirmed");
+
+    const baptismFields = baptized === "Ndiyo"
+        ? profileField("Tarehe ya Ubatizo", get("baptismDate", "baptism_date"))
+        : "";
+
+    const confirmationFields = confirmed === "Ndiyo"
+        ? profileField("Tarehe ya Kipaimara", get("confirmationDate", "confirmation_date"))
+        : "";
+
+    document.getElementById("pageContent").innerHTML = `
+
+        <div class="welcome">
+            <div>
+                <h1>Wasifu Wangu</h1>
+                <p>Angalia taarifa zako za usajili wa kanisa.</p>
+            </div>
+        </div>
+
+        <div class="profile-page">
+
+            <div class="profile-hero">
+                <img class="profile-photo"
+                     src="${photo}"
+                     alt="Picha ya msharika">
+
+                <div>
+                    <h2>${showValue(fullName)}</h2>
+                    <p>${showValue(get("membershipStatus", "membership_status"))}</p>
+                    <p>Member Profile</p>
+                </div>
+            </div>
+
+            ${profileSection("1", "TAARIFA ZA BINAFSI", "fa-user", `
+                ${profileField("Jina la Kwanza", firstName)}
+                ${profileField("Jina la Kati", middleName)}
+                ${profileField("Jina la Ukoo", lastName)}
+                ${profileField("Jinsia", m.gender)}
+                ${profileField("Tarehe ya Kuzaliwa", m.dob)}
+                ${profileField("NIDA", get("nidaNumber", "nida_number"))}
+                ${profileField("Jina la Baba", get("fatherName", "father_name"))}
+                ${profileField("Jina la Mama", get("motherName", "mother_name"))}
+                ${profileField("Mlemavu", get("isDisabled", "is_disabled"))}
+                ${profileField("Hali ya Ndoa", maritalStatus)}
+                ${spouseFields}
+            `)}
+
+            ${profileSection("2", "TAARIFA ZA MAWASILIANO", "fa-address-book", `
+                ${profileField("Namba ya Simu", m.phone)}
+                ${profileField("Email", m.email)}
+                ${profileField("Anwani ya Posta", get("postalAddress", "postal_address"))}
+                ${profileField("Anwani ya Makazi", get("residentialAddress", "residential_address"))}
+            `)}
+
+            ${profileSection("3", "TAARIFA ZA KANDA NA JUMUIYA", "fa-location-dot", `
+                ${profileField("Mtaa wa Kanisa", get("zoneParish", "zone_parish"))}
+                ${profileField("Jumuiya", m.jumuia)}
+                ${profileField("Bahasha ya Jengo", get("buildingCardNumber", "building_card_number"))}
+                ${profileField("Bahasha ya Ahadi", get("pledgeCardNumber", "pledge_card_number"))}
+            `)}
+
+            ${profileSection("4", "TAARIFA ZA KIROHO NA KANISA", "fa-church", `
+                ${profileField("Kazi", m.occupation)}
+                ${profileField("Hali ya Msharika", get("membershipStatus", "membership_status"))}
+                ${profileField("Hali ya Ubatizo", baptized)}
+                ${baptismFields}
+                ${profileField("Kipaimara", confirmed)}
+                ${confirmationFields}
+                ${profileField("Kanisa la Awali", get("previousChurch", "previous_church"))}
+                ${profileField("Tarehe ya Kujiunga", get("dateOfJoining", "date_of_joining"))}
+                ${profileField("Cheti kingine", certificates.length ? "Ndiyo" : "Hapana")}
+                ${certificatesHTML}
+            `)}
+
+            ${profileSection("5", "HUDUMA NA VIPAWA", "fa-hand-holding-heart", `
+                ${profileField("Idara", get("preferredMinistry", "preferred_ministry"))}
+                ${profileField("Kikundi", get("preferredGroup", "preferred_group"))}
+                ${profileField("Vipawa na Ujuzi", get("talentsSkills", "talents_skills"))}
+            `)}
+
+            ${profileSection("6", "FAMILIA NA DHARURA", "fa-people-group", `
+                ${profileField("Idadi ya Watoto", get("childrenCount", "children_count"))}
+                ${childrenHTML}
+                ${profileField("Mtu wa Karibu", get("emergencyContactName", "emergency_contact_name"))}
+                ${profileField("Uhusiano", get("emergencyRelationship", "emergency_relationship"))}
+                ${profileField("Simu ya Dharura", get("emergencyContactPhone", "emergency_contact_phone"))}
+                ${profileField("Anapoishi", get("emergencyContactAddress", "emergency_contact_address"))}
+            `)}
+        </div>
+    `;
+
+    // PAKIA PICHA HALISI YA MUUMINI KUTOKA GRIDFS
+    const photoFileId = m.photo?.fileId;
+    const photoElement = document.querySelector(".profile-photo");
+    const token = sessionStorage.getItem("muuminiToken");
+
+    if (photoFileId && photoElement && token) {
+        fetch(
+            `https://kms-api-f5rm.onrender.com/api/muumini/files/${encodeURIComponent(photoFileId)}`,
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        )
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Imeshindikana kupata picha ya wasifu.");
+            }
+            return response.blob();
+        })
+        .then(blob => {
+            const imageUrl = URL.createObjectURL(blob);
+            photoElement.src = imageUrl;
+        })
+        .catch(error => {
+            console.error("PROFILE PHOTO ERROR:", error);
+        });
+    }
+}
+// ======================================
+// 5. DATA ZA SADAKA KUTOKA MONGODB
+// ======================================
+
+let sadakaData = [];
+let michangoData = [];
+let ahadiData = [];
+
+// ======================================
+// KUPAKIA SADAKA NA AHDI ZA MUUMINI
+// ======================================
+
+async function loadMuuminiSadakaData() {
+    try {
+        const token = sessionStorage.getItem("muuminiToken");
+
+        if (!token) {
+            throw new Error("Tafadhali ingia tena kwenye mfumo.");
+        }
+
+        const headers = {
+            "Authorization": `Bearer ${token}`
+        };
+
+        const [
+            sadakaResponse,
+            michangoResponse,
+            ahadiResponse
+        ] = await Promise.all([
+            fetch("https://kms-api-f5rm.onrender.com/api/muumini/offerings", { headers }),
+            fetch("https://kms-api-f5rm.onrender.com/api/muumini/contribution-types", { headers }),
+            fetch("https://kms-api-f5rm.onrender.com/api/muumini/pledges", { headers })
+        ]);
+
+        const sadakaResult = await sadakaResponse.json();
+        const michangoResult = await michangoResponse.json();
+        const ahadiResult = await ahadiResponse.json();
+
+        if (!sadakaResponse.ok || !sadakaResult.success) {
+            throw new Error(sadakaResult.message || "Imeshindikana kupata sadaka.");
+        }
+
+        if (!michangoResponse.ok || !michangoResult.success) {
+            throw new Error(michangoResult.message || "Imeshindikana kupata michango.");
+        }
+
+        if (!ahadiResponse.ok || !ahadiResult.success) {
+            throw new Error(ahadiResult.message || "Imeshindikana kupata ahadi.");
+        }
+
+        // SADAKA ZA KAWAIDA
+        sadakaData = (sadakaResult.offerings || [])
+            .filter(item => !item.contributionTypeId && !item.campaignId)
+            .map(item => ({
+    date: item.date || item.createdAt,
+    type: item.mchangoType,
+    amount: Number(item.amount || 0)
+}));
+
+        // KAMPENI ZA MICHANGO
+        michangoData = (michangoResult.contributionTypes || [])
+            .map(item => ({
+                date: item.createdAt,
+                name: item.title,
+                promised: Number(item.target || 0),
+                paid: Number(item.paidAmount || 0),
+                active: item.isActive
+            }));
+
+        // AHADI BINAFSI ZA MUUMINI
+        ahadiData = (ahadiResult.pledges || [])
+            .map(item => ({
+                date: item.date,
+                name: item.title,
+                promised: Number(item.totalAmount || 0),
+                paid: Number(item.paidAmount || 0)
+            }));
+
+        filterSadaka();
+
+    } catch (error) {
+        console.error("MUUMINI SADAKA ERROR:", error);
+        alert(error.message);
+    }
+}
+// ======================================
+// 7. MSAIDIZI WA SADAKA
+// ======================================
+
+function formatMoney(amount) {
+    return "TSh " + Number(amount).toLocaleString("en-US");
+}
+
+function formatDate(date) {
+    if (!date) return "-";
+
+    const dateValue = /^\d{4}-\d{2}-\d{2}$/.test(String(date))
+        ? new Date(String(date) + "T00:00:00")
+        : new Date(date);
+
+    if (Number.isNaN(dateValue.getTime())) return "-";
+
+    return dateValue.toLocaleDateString("sw-TZ", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+// ======================================
+// 8. KUCHUJA SADAKA KWA TAREHE
+// ======================================
+
+function filterSadaka() {
+    const from = document.getElementById("sadakaFrom").value;
+    const to = document.getElementById("sadakaTo").value;
+
+    function getDateOnly(date) {
+        if (!date) return "";
+
+        const value = new Date(date);
+
+        if (Number.isNaN(value.getTime())) return "";
+
+        const year = value.getFullYear();
+        const month = String(value.getMonth() + 1).padStart(2, "0");
+        const day = String(value.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function filterByDate(item) {
+        const date = getDateOnly(item.date);
+
+        if (!date) return !from && !to;
+
+        if (from && date < from) return false;
+        if (to && date > to) return false;
+
+        return true;
+    }
+
+    const filteredSadaka = sadakaData.filter(filterByDate);
+    const filteredMichango = michangoData.filter(filterByDate);
+
+    displaySadakaTables(
+        filteredSadaka,
+        filteredMichango,
+        []
+    );
+}
+// ======================================
+// 9. KUONYESHA MAJEDWALI YA SADAKA
+// ======================================
+
+function displaySadakaTables(sadaka, michango, ahadi) {
+
+    const totalSadaka = sadaka.reduce(
+        (sum, item) => sum + item.amount, 0
+    );
+
+    const totalPaid = michango.reduce(
+        (sum, item) => sum + item.paid, 0
+    );
+
+    const totalDebt = michango.reduce(
+        (sum, item) => sum + Math.max(0, item.promised - item.paid), 0
+    );
+
+    document.getElementById("totalSadaka").textContent =
+        formatMoney(totalSadaka);
+
+    document.getElementById("totalPaid").textContent =
+        formatMoney(totalPaid);
+
+    document.getElementById("totalDebt").textContent =
+        formatMoney(totalDebt);
+
+    // JEDWALI LA SADAKA ZA KAWAIDA
+
+    const sadakaRows = sadaka.length
+        ? sadaka.map(item => `
+            <tr>
+                <td>${formatDate(item.date)}</td>
+                <td>${item.type || "-"}</td>
+                <td class="sadaka-amount">
+                    ${formatMoney(item.amount)}
+                </td>
+            </tr>
+        `).join("")
+        : `
+            <tr>
+                <td colspan="3" class="sadaka-empty">
+                    Hakuna taarifa za sadaka katika kipindi hiki.
+                </td>
+            </tr>
+        `;
+
+    document.getElementById("sadakaRows").innerHTML = sadakaRows;
+
+    document.getElementById("sadakaCount").textContent =
+        sadaka.length + " Rekodi";
+
+
+    // JEDWALI LA KAMPENI ZA MICHANGO
+
+    const michangoRows = michango.length
+        ? michango.map(item => {
+
+            const balance = Math.max(0, item.promised - item.paid);
+            const complete = balance === 0;
+
+            return `
+                <tr>
+                    <td>${formatDate(item.date)}</td>
+                    <td>${item.name}</td>
+
+                    <td class="sadaka-amount">
+                        ${formatMoney(item.promised)}
+                    </td>
+
+                    <td>${formatMoney(item.paid)}</td>
+
+                    <td>${formatMoney(balance)}</td>
+
+                    <td>
+                        <span class="sadaka-status ${complete ? "complete" : "pending"}">
+                            ${complete ? "Umemaliza" : "Bado hujamaliza"}
+                        </span>
+                    </td>
+                </tr>
+            `;
+        }).join("")
+        : `
+            <tr>
+                <td colspan="6" class="sadaka-empty">
+                    Hakuna taarifa za kampeni za michango katika kipindi hiki.
+                </td>
+            </tr>
+        `;
+
+    document.getElementById("michangoRows").innerHTML = michangoRows;
+
+    document.getElementById("michangoCount").textContent =
+        michango.length + " Rekodi";
+
+
+    // JEDWALI LA AHADI BINAFSI ZA MUUMINI
+
+    const ahadiRows = ahadi.length
+        ? ahadi.map(item => {
+
+            const balance = Math.max(0, item.promised - item.paid);
+            const complete = balance === 0;
+
+            return `
+                <tr>
+                    <td>${formatDate(item.date)}</td>
+                    <td>${item.name || "-"}</td>
+
+                    <td>${formatMoney(item.promised)}</td>
+
+                    <td>${formatMoney(item.paid)}</td>
+
+                    <td>${formatMoney(balance)}</td>
+
+                    <td>
+                        <span class="sadaka-status ${complete ? "complete" : "pending"}">
+                            ${complete ? "Umemaliza" : "Bado hujamaliza"}
+                        </span>
+                    </td>
+                </tr>
+            `;
+        }).join("")
+        : `
+            <tr>
+                <td colspan="6" class="sadaka-empty">
+                    Hakuna taarifa za ahadi katika kipindi hiki.
+                </td>
+            </tr>
+        `;
+
+    
+}
+// ======================================
+// 10. KUFUTA FILTER
+// ======================================
+
+function resetSadakaFilter() {
+    document.getElementById("sadakaFrom").value = "";
+    document.getElementById("sadakaTo").value = "";
+
+    filterSadaka();
+}
+
+// ======================================
+// 11. UKURASA WA SADAKA
+// ======================================
+
+function renderSadaka() {
+
+    document.getElementById("pageContent").innerHTML = `
+
+        <div class="sadaka-page">
+
+            <div class="sadaka-welcome">
+                <h1>Sadaka na Michango Yangu</h1>
+                <p>Fuatilia sadaka zako, michango na salio lako.</p>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+
+            <div class="sadaka-summary">
+
+                <div class="sadaka-card">
+                    <div class="sadaka-card-top">
+                        <div class="sadaka-card-icon gold">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                    </div>
+                    <small>Jumla ya Sadaka za Kawaida</small>
+                    <h2 id="totalSadaka">TSh 0</h2>
+                </div>
+
+                <div class="sadaka-card">
+                    <div class="sadaka-card-top">
+                        <div class="sadaka-card-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                    <small>Michango Iliyolipwa</small>
+                    <h2 id="totalPaid">TSh 0</h2>
+                </div>
+
+                <div class="sadaka-card">
+                    <div class="sadaka-card-top">
+                        <div class="sadaka-card-icon purple">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                    </div>
+                    <small>Salio la Michango</small>
+                    <h2 id="totalDebt">TSh 0</h2>
+                </div>
+
+            </div>
+
+            <!-- DATE FILTER -->
+
+            <div class="sadaka-filter">
+
+                <div class="sadaka-filter-title">
+                    <i class="fa-solid fa-filter"></i>
+                    Chuja Taarifa kwa Tarehe
+                </div>
+
+                <div class="sadaka-filter-fields">
+
+                    <div class="sadaka-filter-group">
+                        <label>KUANZIA TAREHE</label>
+                        <input type="date" id="sadakaFrom">
+                    </div>
+
+                    <div class="sadaka-filter-group">
+                        <label>HADI TAREHE</label>
+                        <input type="date" id="sadakaTo">
+                    </div>
+
+                    <div class="sadaka-filter-actions">
+
+                        <button class="sadaka-filter-btn"
+                                onclick="filterSadaka()">
+                            <i class="fa-solid fa-filter"></i>
+                            Chuja
+                        </button>
+
+                        <button class="sadaka-filter-btn reset"
+                                onclick="resetSadakaFilter()">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TABLE 1: SADAKA ZA KAWAIDA -->
+
+            <div class="sadaka-table-card">
+
+                <div class="sadaka-table-header">
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-hand-holding-heart"
+                               style="color:#c29142"></i>
+                            Sadaka za Kawaida
+                        </h3>
+                        <p>Historia ya sadaka zako za kawaida.</p>
+                    </div>
+
+                    <span class="sadaka-count" id="sadakaCount">
+                        0 Rekodi
+                    </span>
+                </div>
+
+                <div class="sadaka-table-wrap">
+                    <table class="sadaka-table">
+                        <thead>
+                            <tr>
+                                <th>TAREHE</th>
+                                <th>JINA / AINA YA SADAKA</th>
+                                <th>KIASI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sadakaRows"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- TABLE 2: KAMPENI ZA MICHANGO -->
+
+            <div class="sadaka-table-card">
+
+                <div class="sadaka-table-header">
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-file-invoice-dollar"
+                               style="color:#315efb"></i>
+                            Michango Yangu
+                        </h3>
+                        <p>Historia ya michango na salio la malipo yako.</p>
+                    </div>
+
+                    <span class="sadaka-count" id="michangoCount">
+                        0 Rekodi
+                    </span>
+                </div>
+
+                <div class="sadaka-table-wrap">
+                    <table class="sadaka-table">
+                        <thead>
+                            <tr>
+                                <th>TAREHE</th>
+                                <th>JINA LA MCHANGO</th>
+                                <th>KIASI ALICHOAHIDI</th>
+                                <th>ALICHOLIPA</th>
+                                <th>SALIO LA DENI</th>
+                                <th>HALI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="michangoRows"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+    `;
+
+    loadMuuminiSadakaData();
+}
+// =====================================
+// KUPAKIA TAARIFA ZA MUUMINI KUTOKA MONGODB
+// =====================================
+
+async function loadMemberProfile() {
+    try {
+        const token = sessionStorage.getItem("muuminiToken");
+
+        if (!token) {
+            window.location.href = "muumini_login.html";
+            return;
+        }
+
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/muumini/me",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Imeshindikana kupata taarifa za Muumini."
+            );
+        }
+
+        memberData = result.member;
+
+        const firstName = String(memberData.firstName || "").trim();
+        const lastName = String(memberData.lastName || "").trim();
+
+        const displayName = [firstName, lastName]
+            .filter(Boolean)
+            .join(" ");
+
+        document.getElementById("portalUserName").textContent =
+            displayName || "Msharika";
+
+        document.getElementById("portalWelcomeTitle").textContent =
+            displayName ? `Karibu, ${displayName}!` : "Karibu, Msharika!";
+
+        document.getElementById("portalUserAvatar").textContent =
+            [firstName, lastName]
+                .filter(Boolean)
+                .map(name => name.charAt(0).toUpperCase())
+                .join("") || "M";
+        loadDocumentsFromMemberData();
+
+        console.log("TAARIFA ZA MUUMINI ZILIZOPAKIWA:", memberData);
+
+    } catch (error) {
+        console.error("MUUMINI PROFILE ERROR:", error);
+
+        alert(error.message);
+    }
+}
+
+
+// ======================================
+// DOCUMENTS SYSTEM
+// ======================================
+
+let documentsData = [];
+
+let activeDocumentFilter = "Zote";
+function loadDocumentsFromMemberData() {
+    const certificates = memberData.certificatesList || [];
+
+    documentsData = certificates.map((cert, index) => {
+        const contentType = (cert.contentType || "").toLowerCase();
+
+        let type = "IMAGE";
+
+        if (contentType.includes("pdf")) {
+            type = "PDF";
+        } else if (
+            contentType.includes("word") ||
+            contentType.includes("document") ||
+            contentType.includes("msword")
+        ) {
+            type = "WORD";
+        }
+
+        return {
+            id: String(cert.fileId || index),
+            fileId: cert.fileId,
+            name: cert.desc || cert.fileName || `Nyaraka ${index + 1}`,
+            category: "Vyeti",
+            type: type,
+            size: "Ã¢â‚¬â€",
+            date: memberData.createdAt || "",
+            status: "approved",
+            fileUrl: ""
+        };
+    });
+}
+// HTML SECURITY HELPER
+function documentSafe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// ICON YA FILE
+function documentIcon(type) {
+    if (type === "PDF") {
+        return "fa-file-pdf";
+    }
+
+    if (type === "WORD") {
+        return "fa-file-word";
+    }
+
+    return "fa-file-image";
+}
+
+// CLASS YA FILE
+function documentIconClass(type) {
+    if (type === "PDF") return "pdf";
+    if (type === "WORD") return "word";
+    return "image";
+}
+
+// STATUS
+function documentStatus(status) {
+    if (status === "approved") {
+        return `
+            <span class="document-status approved">
+                Imethibitishwa
+            </span>
+        `;
+    }
+
+    return `
+        <span class="document-status pending">
+            Inasubiri
+        </span>
+    `;
+}
+
+// RENDER DOCUMENT PAGE
+function renderDocuments() {
+
+    const content = document.getElementById("pageContent");
+
+    const approved = documentsData.filter(
+        doc => doc.status === "approved"
+    ).length;
+
+    const pending = documentsData.filter(
+        doc => doc.status === "pending"
+    ).length;
+
+    content.innerHTML = `
+        <div class="document-page">
+
+            <div class="document-welcome">
+                <h1>Documents Zangu</h1>
+                <p>
+                    Hapa unaweza kuona, kutafuta na kupakua
+                    nyaraka zako muhimu za kanisa.
+                </p>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="document-summary">
+
+                <div class="document-stat">
+                    <div class="document-stat-top">
+                        <div class="document-stat-icon blue">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                    </div>
+                    <small>Nyaraka Zote</small>
+                    <h2>${documentsData.length}</h2>
+                </div>
+
+                <div class="document-stat">
+                    <div class="document-stat-top">
+                        <div class="document-stat-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                    <small>Zilizothibitishwa</small>
+                    <h2>${approved}</h2>
+                </div>
+
+                <div class="document-stat">
+                    <div class="document-stat-top">
+                        <div class="document-stat-icon gold">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                    </div>
+                    <small>Zinasubiri</small>
+                    <h2>${pending}</h2>
+                </div>
+
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="document-tools">
+
+                <h3>Tafuta Nyaraka</h3>
+
+                <div class="document-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="documentSearch"
+                        placeholder="Tafuta jina la document..."
+                        oninput="filterDocuments()"
+                    >
+                </div>
+
+                <div class="document-filters">
+
+                    <button
+                        class="document-filter active"
+                        onclick="setDocumentFilter('Zote',this)">
+                        Zote
+                    </button>
+
+                    <button
+                        class="document-filter"
+                        onclick="setDocumentFilter('Vyeti',this)">
+                        Vyeti
+                    </button>
+
+                    <button
+                        class="document-filter"
+                        onclick="setDocumentFilter('Barua',this)">
+                        Barua
+                    </button>
+
+                    <button
+                        class="document-filter"
+                        onclick="setDocumentFilter('Fomu',this)">
+                        Fomu
+                    </button>
+
+                    <button
+                        class="document-filter"
+                        onclick="setDocumentFilter('Nyingine',this)">
+                        Nyingine
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- DOCUMENT LIST -->
+            <div class="document-list-card">
+
+                <div class="document-list-header">
+                    <div>
+                        <h3>Orodha ya Nyaraka</h3>
+                        <p>Nyaraka zilizohifadhiwa kwenye akaunti yako.</p>
+                    </div>
+
+                    <span class="document-count" id="documentCount">
+                        ${documentsData.length} Documents
+                    </span>
+                </div>
+
+                <div id="documentList"></div>
+
+            </div>
+
+            <!-- NOTE -->
+            <div class="document-note">
+                <i class="fa-solid fa-circle-info"></i>
+
+                <div>
+                    <h4>Taarifa muhimu</h4>
+                    <p>
+                        Ikiwa unahitaji document ambayo haipo kwenye
+                        orodha, wasiliana na uongozi wa kanisa kwa msaada.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    `;
+
+    filterDocuments();
+}
+
+// CATEGORY FILTER
+function setDocumentFilter(category, button) {
+
+    activeDocumentFilter = category;
+
+    document.querySelectorAll(".document-filter").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    filterDocuments();
+}
+
+// SEARCH + FILTER
+function filterDocuments() {
+
+    const searchInput = document.getElementById("documentSearch");
+
+    if (!searchInput) return;
+
+    const search = searchInput.value.toLowerCase().trim();
+
+    const filtered = documentsData.filter(doc => {
+
+        const matchesSearch = doc.name.toLowerCase().includes(search);
+
+        const matchesCategory =
+            activeDocumentFilter === "Zote" ||
+            doc.category === activeDocumentFilter;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    displayDocuments(filtered);
+}
+
+// DISPLAY DOCUMENTS
+function displayDocuments(data) {
+
+    const list = document.getElementById("documentList");
+    const count = document.getElementById("documentCount");
+
+    if (!list || !count) return;
+
+    count.textContent = `${data.length} Documents`;
+
+    if (data.length === 0) {
+
+        list.innerHTML = `
+            <div class="document-empty">
+                <i class="fa-solid fa-folder-open"></i>
+                <h3>Hakuna document iliyopatikana</h3>
+                <p>Jaribu kubadilisha utafutaji au category.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    list.innerHTML = data.map(doc => {
+
+        const fileIcon = documentIcon(doc.type);
+        const iconClass = documentIconClass(doc.type);
+
+        const safeName = documentSafe(doc.name);
+
+        return `
+            <div class="document-item">
+
+                <div class="document-file-icon ${iconClass}">
+                    <i class="fa-solid ${fileIcon}"></i>
+                </div>
+
+                <div class="document-info">
+
+                    <h4>${safeName}</h4>
+
+                    <p>
+                        ${documentSafe(doc.type)}
+                        &bull;
+                        ${documentSafe(doc.size)}
+                        &bull;
+                        ${documentSafe(doc.date)}
+                    </p>
+
+                    ${documentStatus(doc.status)}
+
+                </div>
+
+                <div class="document-actions">
+
+                    <button
+                        class="document-action"
+                        title="Preview"
+                        onclick="previewDocument('${doc.id}')">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </button>
+
+                    <button
+                        class="document-action"
+                        title="Download"
+                        onclick="downloadDocument('${doc.id}')">
+
+                        <i class="fa-solid fa-download"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    }).join("");
+}
+
+// KUFUNGUA TANGAZO KWA KUGUSA PICHA
+document.addEventListener("click", function(event) {
+
+    const imageArea = event.target.closest(".announcement-image");
+    if (!imageArea) return;
+
+    const card = imageArea.closest(".announcement-card");
+    if (!card) return;
+
+    const index = Number(card.dataset.announcementIndex);
+    const item = window.currentDisplayedAnnouncements?.[index];
+
+    if (!item) return;
+
+    const modal = document.getElementById("announcementViewModal");
+    const image = document.getElementById("announcementViewImage");
+
+    document.getElementById("announcementViewTitle").textContent = item.title || "";
+    document.getElementById("announcementViewDescription").textContent = item.description || "";
+    document.getElementById("announcementViewCategory").textContent = item.category || "";
+    document.getElementById("announcementViewDate").textContent =
+        announcementFormatDate(item.date);
+
+    if (item.image) {
+        image.src = item.image;
+        image.style.display = "block";
+    } else {
+        image.style.display = "none";
+        image.removeAttribute("src");
+    }
+
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+});
+
+function closeAnnouncementView() {
+    const modal = document.getElementById("announcementViewModal");
+
+    modal.style.display = "none";
+    document.body.style.overflow = "";
+}
+
+async function getDocumentBlob(doc) {
+    const token = sessionStorage.getItem("muuminiToken");
+
+    if (!token) {
+        throw new Error("Tafadhali ingia tena kwenye mfumo.");
+    }
+
+    if (!doc.fileId) {
+        throw new Error("Faili la nyaraka hii halipo kwenye database.");
+    }
+
+    const response = await fetch(
+        `https://kms-api-f5rm.onrender.com/api/muumini/files/${encodeURIComponent(doc.fileId)}`,
+        {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        let message = "Imeshindikana kupata nyaraka.";
+
+        try {
+            const result = await response.json();
+            message = result.message || message;
+        } catch (error) {}
+
+        throw new Error(message);
+    }
+
+    return await response.blob();
+}
+
+
+// KUFUNGUA NYARAKA
+async function previewDocument(id) {
+    const doc = documentsData.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!doc) return;
+
+    const newWindow = window.open("", "_blank");
+
+    if (!newWindow) {
+        alert("Tafadhali ruhusu pop-up kwenye browser yako.");
+        return;
+    }
+
+    try {
+        const blob = await getDocumentBlob(doc);
+        const blobUrl = URL.createObjectURL(blob);
+
+        newWindow.location.href = blobUrl;
+
+        setTimeout(() => {
+            URL.revokeObjectURL(blobUrl);
+        }, 60000);
+
+    } catch (error) {
+        newWindow.close();
+        alert(error.message);
+    }
+}
+
+
+// KUPAKUA NYARAKA
+async function downloadDocument(id) {
+    const doc = documentsData.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!doc) return;
+
+    try {
+        const blob = await getDocumentBlob(doc);
+        const blobUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = doc.name || "nyaraka";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(blobUrl);
+        }, 1000);
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+/* =====================================
+   MEMBER SMS CHAT CONFIGURATION
+===================================== */
+
+// Jaza hizi baada ya backend/API kutengenezwa.
+// Hizi ni njia za mfano za API, si endpoint zilizothibitishwa.
+const memberChatAPI = {
+    conversations: "https://kms-api-f5rm.onrender.com/api/muumini/messages/conversations",
+    messages: "https://kms-api-f5rm.onrender.com/api/muumini/messages",
+    send: "https://kms-api-f5rm.onrender.com/api/muumini/messages",
+    staff: "https://kms-api-f5rm.onrender.com/api/muumini/messages/staff",
+    start: "https://kms-api-f5rm.onrender.com/api/muumini/messages/start"
+};
+
+function memberChatHeaders(json = false) {
+    const token = sessionStorage.getItem("muuminiToken");
+
+    if (!token) {
+        window.location.href = "muumini_login.html";
+        throw new Error("Tafadhali ingia tena kwenye mfumo.");
+    }
+
+    const headers = {
+        "Authorization": `Bearer ${token}`
+    };
+
+    if (json) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    return headers;
+}
+
+function contactEscape(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+let activeChatId = null;
+let pendingStaffChat = null;
+let memberChatConversations = [];
+let memberChatMessages = [];
+
+
+/* =====================================
+   RENDER CHAT PAGE
+===================================== */
+
+function renderMawasiliano() {
+    const pageContent = document.getElementById("pageContent");
+
+    if (!pageContent) return;
+
+    pageContent.innerHTML = `
+        <div class="member-chat" id="memberChat">
+
+            <aside class="chat-sidebar">
+
+                <div class="chat-sidebar-head">
+                    <h3>Ujumbe</h3>
+                    <p>Mazungumzo yako na viongozi wa kanisa</p>
+                </div>
+
+                <div class="chat-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input
+                        type="search"
+                        id="chatSearch"
+                        placeholder="Tafuta jina..."
+                    >
+                </div>
+
+                <div class="chat-list" id="chatList">
+                    <div class="chat-empty">
+                        <i class="fa-regular fa-comments"></i>
+                        <strong>Inapakia mazungumzo...</strong>
+                    </div>
+                </div>
+
+                <!-- KITufe CHA KUANZISHA UJUMBE -->
+                <button
+                    type="button"
+                    id="newStaffChatButton"
+                    class="new-staff-chat-button"
+                    onclick="openStaffPicker()"
+                    title="Anzisha ujumbe mpya"
+                >
+                    <i class="fa-solid fa-comment-sms"></i>
+                    <span>+</span>
+                </button>
+
+            </aside>
+
+            <section class="chat-window">
+
+                <div class="chat-window-head" id="chatHeader">
+                    <div class="chat-avatar">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+
+                    <div class="chat-person-name">
+                        <strong>Ujumbe wa Kanisa</strong>
+                        <small>Chagua mazungumzo kuendelea</small>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-empty">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <strong>Karibu kwenye ujumbe</strong>
+                        <p>
+                            Chagua mchungaji au kiongozi kwenye orodha
+                            ya kushoto ili kuona mazungumzo yenu.
+                        </p>
+                    </div>
+                </div>
+
+                <form class="chat-compose" id="chatCompose">
+
+                    <textarea
+                        id="chatInput"
+                        placeholder="Andika ujumbe wako..."
+                        rows="1"
+                        maxlength="3000"
+                        required
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        class="chat-send-btn"
+                        id="chatSendButton"
+                        title="Tuma ujumbe"
+                        disabled
+                    >
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <!-- DIRISHA LA KUCHAGUA MTUMISHI -->
+        <div id="staffPickerModal" class="staff-picker-modal">
+            <div class="staff-picker-box">
+                <div class="staff-picker-header">
+                    <h3>Chagua Mtumishi</h3>
+                    <button type="button" onclick="closeStaffPicker()">×</button>
+                </div>
+
+                <input
+                    type="search"
+                    id="staffPickerSearch"
+                    placeholder="Tafuta mtumishi..."
+                >
+
+                <div id="staffPickerList">
+                    <p>Inapakia watumishi...</p>
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.getElementById("chatSearch")
+        .addEventListener("input", filterMemberChats);
+
+    document.getElementById("chatCompose")
+        .addEventListener("submit", sendMemberChatMessage);
+
+    document.getElementById("chatInput")
+        .addEventListener("input", function () {
+            document.getElementById("chatSendButton").disabled =
+                !this.value.trim();
+        });
+
+    loadMemberConversations();
+}
+
+
+/* =====================================
+   LOAD CONVERSATIONS FROM SYSTEM
+===================================== */
+
+async function loadMemberConversations() {
+    const list = document.getElementById("chatList");
+
+    try {
+        const response = await fetch(memberChatAPI.conversations, {
+            method: "GET",
+            headers: memberChatHeaders()
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Imeshindikana kupata mazungumzo.");
+        }
+
+        memberChatConversations = (data.conversations || []).map(chat => {
+            const last = chat.messages?.[chat.messages.length - 1];
+
+            return {
+                ...chat,
+                id: chat._id,
+                name: chat.recipientName || chat.messages?.find(m => m.senderRole !== "member" && m.senderName)?.senderName || "Kanisa",
+                lastMessage: last?.body || chat.subject || "Ujumbe mpya",
+                time: last?.sentAt
+                    ? new Date(last.sentAt).toLocaleDateString("sw-TZ")
+                    : "",
+                position: chat.recipientRole || "Ujumbe wa Kanisa",
+                unread: 0
+            };
+        });
+
+        renderMemberChatList();
+    } catch (error) {
+        console.error(error);
+
+        if (list) {
+            list.innerHTML = `<div class="chat-empty"><strong>Imeshindikana kupakia ujumbe</strong><p>${error.message}</p></div>`;
+        }
+    }
+}/* =====================================
+   DISPLAY CHAT LIST
+===================================== */
+
+function renderMemberChatList(search = "") {
+    const list = document.getElementById("chatList");
+    if (!list) return;
+
+    const filtered = memberChatConversations.filter(chat =>
+        String(chat.name || "")
+            .toLowerCase()
+            .includes(search.toLowerCase())
+    );
+
+    if (!filtered.length) {
+        list.innerHTML = `
+            <div class="chat-empty">
+                <i class="fa-regular fa-comment-dots"></i>
+                <strong>Hakuna mazungumzo</strong>
+                <p>Mazungumzo yako yataonekana hapa.</p>
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = filtered.map(chat => `
+        <div
+            class="chat-contact ${activeChatId === chat.id ? "active" : ""}"
+            onclick="openMemberChat('${contactEscape(chat.id)}')"
+        >
+            <div class="chat-avatar">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+
+            <div class="chat-contact-info">
+                <strong>${contactEscape(chat.name)}</strong>
+                <small>${contactEscape(chat.lastMessage || chat.position || "")}</small>
+            </div>
+
+            <div class="chat-contact-meta">
+                <span>${contactEscape(chat.time || "")}</span>
+                ${
+                    chat.unread
+                        ? `<span class="chat-unread">${Number(chat.unread)}</span>`
+                        : ""
+                }
+            </div>
+        </div>
+    `).join("");
+}
+
+
+function filterMemberChats() {
+    const search = document.getElementById("chatSearch").value;
+    renderMemberChatList(search);
+}
+
+
+/* =====================================
+   OPEN CONVERSATION
+===================================== */
+
+/* =====================================
+   OPEN CONVERSATION - MOBILE RESPONSIVE
+===================================== */
+
+async function openMemberChat(chatId) {
+    activeChatId = chatId;
+
+    const chat = memberChatConversations.find(
+        item => String(item.id) === String(chatId)
+    );
+
+    if (!chat) return;
+
+    document.getElementById("memberChat").classList.add("has-active-chat");
+
+    document.getElementById("chatHeader").innerHTML = `
+        <div class="chat-avatar">
+            <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <div class="chat-person-name">
+            <strong>${contactEscape(chat.name)}</strong>
+            <small>${contactEscape(chat.position || "Kiongozi wa kanisa")}</small>
+        </div>
+    `;
+
+    renderMemberChatList(document.getElementById("chatSearch").value);
+
+    const messagesBox = document.getElementById("chatMessages");
+    messagesBox.innerHTML = `
+        <div class="chat-empty">
+            <strong>Inafungua mazungumzo...</strong>
+        </div>
+    `;
+
+    try {
+        const response = await fetch(
+            `${memberChatAPI.messages}/${encodeURIComponent(chatId)}`,
+            {
+                method: "GET",
+                headers: memberChatHeaders()
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Imeshindikana kufungua mazungumzo.");
+        }
+
+        memberChatMessages = (data.conversation?.messages || []).map(message => ({
+            ...message,
+            message: message.body,
+            time: message.sentAt
+                ? new Date(message.sentAt).toLocaleString("sw-TZ")
+                : ""
+        }));
+
+        renderMemberChatMessages();
+    } catch (error) {
+        console.error("Chat loading error:", error);
+
+        messagesBox.innerHTML = `
+            <div class="chat-empty">
+                <strong>Ujumbe haujapatikana</strong>
+                <p>${contactEscape(error.message)}</p>
+            </div>
+        `;
+    }
+}
+
+function backToMemberChatList() {
+    const chatContainer = document.getElementById("memberChat");
+    const chatHeader = document.getElementById("chatHeader");
+
+    if (!chatContainer || !chatHeader) return;
+
+    // Ficha mazungumzo na urudishe orodha ya watu
+    chatContainer.classList.remove("has-active-chat");
+
+    // Ondoa mazungumzo yaliyochaguliwa
+    activeChatId = null;
+
+    // Rudisha kichwa cha awali
+    chatHeader.innerHTML = `
+        <div class="chat-avatar">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+
+        <div class="chat-person-name">
+            <strong>Ujumbe wa Kanisa</strong>
+            <small>Chagua mazungumzo kuendelea</small>
+        </div>
+    `;
+}
+
+
+/* =====================================
+   BACK TO CHAT LIST
+===================================== */
+
+function backToMemberChatList() {
+
+    document.getElementById("memberChat")
+        .classList.remove("has-active-chat");
+
+    activeChatId = null;
+
+    document.getElementById("chatHeader").innerHTML = `
+        <div class="chat-avatar">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+
+        <div class="chat-person-name">
+            <strong>Ujumbe wa Kanisa</strong>
+
+            <small>
+                Chagua mazungumzo kuendelea
+            </small>
+        </div>
+    `;
+}
+/* =====================================
+   DISPLAY CHAT MESSAGES
+===================================== */
+
+function renderMemberChatMessages() {
+    const box = document.getElementById("chatMessages");
+
+    if (!memberChatMessages.length) {
+        box.innerHTML = `
+            <div class="chat-empty">
+                <i class="fa-regular fa-comments"></i>
+                <strong>Hakuna ujumbe bado</strong>
+                <p>Anza mazungumzo kwa kuandika ujumbe hapa chini.</p>
+            </div>
+        `;
+        return;
+    }
+
+    box.innerHTML = memberChatMessages.map(message => {
+        const sentByMember = message.senderRole === "member";
+
+        return `
+            <div class="chat-message ${sentByMember ? "sent" : "received"}">
+
+                ${
+                    !sentByMember
+                        ? `<span class="chat-sender-name">
+                            ${contactEscape(message.senderName || "Kiongozi")}
+                           </span>`
+                        : ""
+                }
+
+                <div class="chat-bubble">
+                    ${contactEscape(message.message)}
+                </div>
+
+                <span class="chat-message-time">
+                    ${contactEscape(message.time || "")}
+                    ${sentByMember ? " ✓" : ""}
+                </span>
+
+            </div>
+        `;
+    }).join("");
+
+    box.scrollTop = box.scrollHeight;
+}
+
+
+/* =====================================
+   SEND MESSAGE
+===================================== */
+
+async function sendMemberChatMessage(event) {
+    event.preventDefault();
+
+    const input = document.getElementById("chatInput");
+    const button = document.getElementById("chatSendButton");
+    const message = input.value.trim();
+
+    if ((!activeChatId && !pendingStaffChat) || !message) return;
+
+    const conversationId = activeChatId;
+    const staffUserId = pendingStaffChat?._id;
+
+    button.disabled = true;
+
+    try {
+        const payload = conversationId
+            ? { conversationId, message }
+            : pendingStaffChat?.recipientType === "it"
+                ? { recipientType: "it", message }
+                : { staffUserId, message };
+
+        const response = await fetch(memberChatAPI.send, {
+            method: "POST",
+            headers: memberChatHeaders(true),
+            body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Ujumbe haukuhifadhiwa.");
+        }
+
+        const savedConversation = result.conversation;
+
+        if (!savedConversation?._id && !savedConversation?.id) {
+            throw new Error("Ujumbe umetumwa lakini taarifa za mazungumzo hazijapatikana.");
+        }
+
+        activeChatId = savedConversation._id || savedConversation.id;
+        pendingStaffChat = null;
+        input.value = "";
+
+        await loadMemberConversations();
+        await openMemberChat(activeChatId);
+
+    } catch (error) {
+        console.error("Chat send error:", error);
+        alert(error.message || "Ujumbe haukutumwa. Tafadhali jaribu tena.");
+    } finally {
+        button.disabled = !input.value.trim();
+    }
+}
+/* =========================================
+   MATANGAZO DATA
+========================================= */
+
+let announcementsData = [];
+let announcementsLoaded = false;
+let announcementFilter = "Zote";
+
+
+/* =========================================
+   KUPAKIA MATANGAZO KUTOKA MONGODB
+========================================= */
+
+async function loadMuuminiAnnouncements() {
+    try {
+        const token = sessionStorage.getItem("muuminiToken");
+
+        if (!token) {
+            throw new Error("Tafadhali ingia kwanza kwenye akaunti yako.");
+        }
+
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/muumini/announcements",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Imeshindikana kupata matangazo."
+            );
+        }
+
+        announcementsData = (result.announcements || []).map(item => ({
+            id: item._id,
+            title: item.title,
+            category: item.audience,
+            description: item.message,
+            date: item.date,
+            endDate: "",
+            image: item.image || "",
+            priority: item.priority,
+            time: item.time
+        }));
+
+        announcementsLoaded = true;
+
+        renderAnnouncements();
+
+    } catch (error) {
+        console.error("Matangazo ya msharika:", error);
+
+        const list = document.getElementById("announcementList");
+
+        if (list) {
+            list.innerHTML = `
+                <div class="announcement-empty">
+                    <p>${announcementEscape(error.message)}</p>
+                </div>
+            `;
+        }
+    }
+}
+/* =========================================
+   FINANCIAL REPORT DATA
+========================================= */
+
+// Hizi ni data za mfano zilizo sifuri.
+// Baadaye zitaunganishwa na sadakaData,
+// michangoData na taarifa za matumizi kutoka MongoDB.
+
+let churchFinanceData = {
+    sadaka: 0,
+    zaka: 0,
+    michango: 0,
+    matumizi: 0,
+    transactions: []
+};
+
+
+/* =========================================
+   HELPER FUNCTIONS
+========================================= */
+
+function announcementEscape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+function announcementMoney(value) {
+    return new Intl.NumberFormat("en-TZ", {
+        style: "currency",
+        currency: "TZS",
+        maximumFractionDigits: 0
+    }).format(Number(value) || 0);
+}
+
+function announcementFormatDate(date) {
+    if (!date) return "Haijawekwa";
+
+    const parsed = new Date(date + "T00:00:00");
+
+    if (Number.isNaN(parsed.getTime())) return date;
+
+    return parsed.toLocaleDateString("sw-TZ", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+
+/* =========================================
+   RENDER ANNOUNCEMENTS
+========================================= */
+
+function renderAnnouncements() {
+
+    const pageContent = document.getElementById("pageContent");
+    if (!pageContent) return;
+
+    const total = announcementsData.length;
+    const today = new Date().toISOString().slice(0, 10);
+
+    const recent = announcementsData.filter(item => {
+        return item.date === today;
+    }).length;
+
+    pageContent.innerHTML = `
+        <div class="announcement-page">
+
+            <div class="announcement-header">
+                <div>
+                    <h2>Matangazo ya Kanisa</h2>
+                    <p>Habari, taarifa na matukio muhimu ya kanisa.</p>
+                </div>
+
+                <div class="announcement-header-actions">
+
+                    <button
+                        class="announcement-btn announcement-finance-btn"
+                        type="button"
+                        onclick="renderFinancialReport()">
+                        <i class="fa-solid fa-chart-column"></i>
+                        Report ya Fedha
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="announcement-summary">
+
+                <div class="announcement-stat">
+                    <div class="announcement-stat-top">
+                        Jumla ya matangazo
+                        <div class="announcement-stat-icon">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                    </div>
+                    <strong>${total}</strong>
+                </div>
+
+                <div class="announcement-stat">
+                    <div class="announcement-stat-top">
+                        Matangazo ya leo
+                        <div class="announcement-stat-icon">
+                            <i class="fa-solid fa-calendar-day"></i>
+                        </div>
+                    </div>
+                    <strong>${recent}</strong>
+                </div>
+
+                <div class="announcement-stat">
+                    <div class="announcement-stat-top">
+                        Aina za matangazo
+                        <div class="announcement-stat-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                    </div>
+                    <strong>
+                        ${new Set(announcementsData.map(x => x.category)).size}
+                    </strong>
+                </div>
+
+            </div>
+
+            <div id="announcementFormContainer"></div>
+
+            <div class="announcement-toolbar">
+
+                <div class="announcement-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input
+                        type="search"
+                        id="announcementSearch"
+                        placeholder="Tafuta tangazo..."
+                        oninput="filterAnnouncements()">
+                </div>
+
+                <select
+                    class="announcement-select"
+                    id="announcementCategoryFilter"
+                    onchange="filterAnnouncements()"
+                    style="max-width:190px;">
+
+                    <option value="Zote">Aina zote</option>
+<option value="Wote">Washirika wote</option>
+<option value="Msharika mmoja">Msharika mmoja</option>
+<option value="Vijana">Vijana</option>
+<option value="Wanawake">Wanawake</option>
+<option value="Wanaume">Wanaume</option>
+<option value="Vikundi">Vikundi</option>
+
+                </select>
+
+            </div>
+
+            <div class="announcement-list" id="announcementList"></div>
+            <!-- MODAL YA KUSOMA TANGAZO -->
+<div id="announcementViewModal" class="announcement-view-modal">
+
+    <div class="announcement-view-content">
+
+        <button type="button"
+                class="announcement-view-close"
+                onclick="closeAnnouncementView()">
+            &times;
+        </button>
+
+        <img id="announcementViewImage"
+             class="announcement-view-image"
+             style="display:none;"
+             alt="Picha ya tangazo">
+
+        <div class="announcement-view-body">
+
+            <span id="announcementViewCategory"></span>
+
+            <h2 id="announcementViewTitle"></h2>
+
+            <small id="announcementViewDate"></small>
+
+            <p id="announcementViewDescription"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+    `;
+
+    displayAnnouncements();
+}
+
+
+/* =========================================
+   DISPLAY ANNOUNCEMENTS
+========================================= */
+
+function displayAnnouncements() {
+
+    const list = document.getElementById("announcementList");
+    if (!list) return;
+
+    const search = (
+        document.getElementById("announcementSearch")?.value || ""
+    ).toLowerCase();
+
+    const category =
+        document.getElementById("announcementCategoryFilter")?.value || "Zote";
+
+    const filtered = announcementsData.filter(item => {
+
+        const matchesSearch =
+            item.title.toLowerCase().includes(search) ||
+            item.description.toLowerCase().includes(search);
+
+        const matchesCategory =
+            category === "Zote" || item.category === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+window.currentDisplayedAnnouncements = filtered;
+
+    if (filtered.length === 0) {
+        list.innerHTML = `
+            <div class="announcement-empty">
+                <i class="fa-regular fa-folder-open"></i>
+                <p>Hakuna tangazo lililopatikana.</p>
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = filtered.map((item, index) => `
+
+        <article class="announcement-card" data-announcement-index="${index}">
+
+            <div class="announcement-image">
+                ${
+                    item.image
+                    ? `<img src="${announcementEscape(item.image)}" alt="Picha ya tangazo">`
+                    : `<i class="fa-solid fa-bullhorn"></i>`
+                }
+            </div>
+
+            <div class="announcement-card-body">
+
+                <div class="announcement-card-meta">
+                    <span class="announcement-category">
+                        ${announcementEscape(item.category)}
+                    </span>
+
+                    <span class="announcement-date">
+                        ${announcementFormatDate(item.date)}
+                    </span>
+                </div>
+
+                <h3>${announcementEscape(item.title)}</h3>
+
+                <p>${announcementEscape(item.description)}</p>
+
+            </div>
+
+        </article>
+
+    `).join("");
+}
+
+function filterAnnouncements() {
+    displayAnnouncements();
+}
+
+
+/* =========================================
+   ANNOUNCEMENT FORM
+========================================= */
+
+function closeAnnouncementForm() {
+    const container = document.getElementById(
+        "announcementFormContainer"
+    );
+
+    if (container) container.innerHTML = "";
+}
+
+function saveAnnouncement(event) {
+
+    event.preventDefault();
+
+    const title = document.getElementById(
+        "newAnnouncementTitle"
+    ).value.trim();
+
+    const category = document.getElementById(
+        "newAnnouncementCategory"
+    ).value;
+
+    const date = document.getElementById(
+        "newAnnouncementDate"
+    ).value;
+
+    const endDate = document.getElementById(
+        "newAnnouncementEndDate"
+    ).value;
+
+    const image = document.getElementById(
+        "newAnnouncementImage"
+    ).value.trim();
+
+    const description = document.getElementById(
+        "newAnnouncementDescription"
+    ).value.trim();
+
+    if (!title || !category || !date || !description) {
+        alert("Tafadhali jaza sehemu zote zinazohitajika.");
+        return;
+    }
+
+    if (endDate && endDate < date) {
+        alert("Tarehe ya mwisho haiwezi kuwa kabla ya tarehe ya tangazo.");
+        return;
+    }
+
+    announcementsData.unshift({
+        id: Date.now(),
+        title,
+        category,
+        description,
+        date,
+        endDate,
+        image
+    });
+
+    renderAnnouncements();
+
+    alert(
+        "Tangazo limeongezwa kwenye ukurasa huu. Ili libaki baada ya kufunga ukurasa, tunahitaji kuliunganisha na MongoDB."
+    );
+}
+
+
+/* =========================================
+   FINANCIAL REPORT
+========================================= */
+
+function renderFinancialReport() {
+
+    const pageContent = document.getElementById("pageContent");
+    if (!pageContent) return;
+
+    const currentYear = new Date().getFullYear();
+
+    pageContent.innerHTML = `
+        <div class="finance-page">
+
+            <div class="finance-filters">
+
+                <select
+                    class="announcement-select"
+                    id="financeMonth"
+                    onchange="filterFinanceReport()">
+
+                    <option value="all">Miezi yote</option>
+                    ${Array.from({length:12}, (_,i) => `
+                        <option value="${i + 1}">
+                            ${new Date(2000, i, 1).toLocaleString("sw-TZ", {month:"long"})}
+                        </option>
+                    `).join("")}
+
+                </select>
+
+                <select
+                    class="announcement-select"
+                    id="financeYear"
+                    onchange="filterFinanceReport()">
+
+                    ${Array.from({length:6}, (_,i) => `
+                        <option value="${currentYear - i}">
+                            ${currentYear - i}
+                        </option>
+                    `).join("")}
+
+                </select>
+
+            </div>
+
+            <div class="finance-summary" id="financeSummary"></div>
+
+            <div class="finance-table-panel">
+
+                <h3>Muhtasari wa Mapato na Matumizi</h3>
+
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Aina</th>
+                            <th>Kiasi (TZS)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="financeTableBody"></tbody>
+                </table>
+
+            </div>
+
+            <div class="finance-note">
+                <i class="fa-solid fa-circle-info"></i>
+                Bado tupo kwenye maporesho ya sehemu hii tutawataarifu pindi utakapo kua tayari.
+            </div>
+
+        </div>
+    `;
+
+    filterFinanceReport();
+}
+
+
+/* =========================================
+   FILTER FINANCIAL REPORT
+========================================= */
+
+function filterFinanceReport() {
+
+    const monthValue =
+        document.getElementById("financeMonth")?.value || "all";
+
+    const yearValue =
+        Number(document.getElementById("financeYear")?.value) ||
+        new Date().getFullYear();
+
+    const transactions = churchFinanceData.transactions.filter(item => {
+
+        if (!item.date) return false;
+
+        const date = new Date(item.date + "T00:00:00");
+
+        if (Number.isNaN(date.getTime())) return false;
+
+        const matchesYear = date.getFullYear() === yearValue;
+
+        const matchesMonth =
+            monthValue === "all" ||
+            date.getMonth() + 1 === Number(monthValue);
+
+        return matchesYear && matchesMonth;
+    });
+
+    const totals = {
+        sadaka: 0,
+        zaka: 0,
+        michango: 0,
+        matumizi: 0
+    };
+
+    transactions.forEach(item => {
+
+        const amount = Number(item.amount) || 0;
+
+        if (Object.prototype.hasOwnProperty.call(totals, item.type)) {
+            totals[item.type] += amount;
+        }
+
+    });
+
+    const totalIncome =
+        totals.sadaka + totals.zaka + totals.michango;
+
+    const balance = totalIncome - totals.matumizi;
+
+    const summary = document.getElementById("financeSummary");
+    const tableBody = document.getElementById("financeTableBody");
+
+    if (!summary || !tableBody) return;
+
+    summary.innerHTML = `
+
+        <div class="finance-stat income">
+            <span>Jumla ya Mapato</span>
+            <strong>${announcementMoney(totalIncome)}</strong>
+        </div>
+
+        <div class="finance-stat expense">
+            <span>Jumla ya Matumizi</span>
+            <strong>${announcementMoney(totals.matumizi)}</strong>
+        </div>
+
+        <div class="finance-stat balance">
+            <span>Salio</span>
+            <strong>${announcementMoney(balance)}</strong>
+        </div>
+
+    `;
+
+    tableBody.innerHTML = `
+
+        <tr>
+            <td>Sadaka</td>
+            <td>${announcementMoney(totals.sadaka)}</td>
+        </tr>
+
+        <tr>
+            <td>Zaka</td>
+            <td>${announcementMoney(totals.zaka)}</td>
+        </tr>
+
+        <tr>
+            <td>Michango</td>
+            <td>${announcementMoney(totals.michango)}</td>
+        </tr>
+
+        <tr>
+            <td>Matumizi</td>
+            <td>${announcementMoney(totals.matumizi)}</td>
+        </tr>
+
+        <tr>
+            <th>Salio</th>
+            <th>${announcementMoney(balance)}</th>
+        </tr>
+
+    `;
+}
+
+// ORODHA YA WATUMISHI WA KANISA
+let memberChatStaffList = [];
+
+async function openStaffPicker() {
+    const modal = document.getElementById("staffPickerModal");
+    const list = document.getElementById("staffPickerList");
+    const search = document.getElementById("staffPickerSearch");
+
+    if (!modal || !list) return;
+
+    modal.classList.add("show");
+    list.innerHTML = "<p>Inapakia watumishi...</p>";
+
+    if (search) {
+        search.value = "";
+        search.oninput = filterStaffPicker;
+    }
+
+    try {
+        const response = await fetch(
+            memberChatAPI.staff,
+            { headers: memberChatHeaders() }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Imeshindikana kupata watumishi."
+            );
+        }
+
+        memberChatStaffList = result.staff || [];
+        renderStaffPicker(memberChatStaffList);
+
+    } catch (error) {
+        list.innerHTML = `<p>${contactEscape(error.message)}</p>`;
+    }
+}
+
+function closeStaffPicker() {
+    document.getElementById("staffPickerModal")
+        ?.classList.remove("show");
+}
+
+function renderStaffPicker(staff) {
+    const list = document.getElementById("staffPickerList");
+
+    if (!list) return;
+
+    const itButton = `
+        <button
+            type="button"
+            class="staff-picker-item"
+            onclick="startStaffConversation('IT_DEPARTMENT')"
+        >
+            <span>
+                <strong>IT Department</strong>
+                <small>Msaada wa kiufundi wa mfumo</small>
+            </span>
+        </button>
+    `;
+
+    if (!staff.length) {
+        list.innerHTML = itButton +
+            "<p>Hakuna watumishi wengine waliopatikana.</p>";
+        return;
+    }
+
+    list.innerHTML = itButton + staff.map(person => `
+        <button
+            type="button"
+            class="staff-picker-item"
+            onclick="startStaffConversation('${person._id}')"
+        >
+            <span>
+                <strong>
+                    ${contactEscape(person.role)} —
+                    ${contactEscape(person.firstName || "Mtumishi")}
+                </strong>
+                <small>${contactEscape(person.fullName || "")}</small>
+            </span>
+        </button>
+    `).join("");
+}
+
+function filterStaffPicker() {
+    const search = document.getElementById("staffPickerSearch");
+    const keyword = (search?.value || "").toLowerCase().trim();
+
+    const filtered = memberChatStaffList.filter(person => {
+        const text = [
+            person.role,
+            person.firstName,
+            person.fullName
+        ].join(" ").toLowerCase();
+
+        return text.includes(keyword);
+    });
+
+    renderStaffPicker(filtered);
+}
+
+// KUANZISHA AU KUFUNGUA MAZUNGUMZO NA MTUMISHI
+async function startStaffConversation(staffUserId) {
+    if (staffUserId === "IT_DEPARTMENT") {
+        closeStaffPicker();
+
+        pendingStaffChat = {
+            _id: "IT_DEPARTMENT",
+            role: "IT Department",
+            fullName: "IT Department",
+            recipientType: "it"
+        };
+
+        activeChatId = null;
+        memberChatMessages = [];
+
+        const chatContainer = document.getElementById("memberChat");
+        if (chatContainer) {
+            chatContainer.classList.add("has-active-chat");
+        }
+
+        document.getElementById("chatHeader").innerHTML = `
+            <div class="chat-avatar">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <div class="chat-person-name">
+                <strong>IT Department</strong>
+                <small>Msaada wa kiufundi</small>
+            </div>
+        `;
+
+        document.getElementById("chatMessages").innerHTML = `
+            <div class="chat-empty">
+                <strong>Karibu IT Department</strong>
+                <p>Andika changamoto au swali lako kuhusu mfumo hapa chini.</p>
+            </div>
+        `;
+
+        document.getElementById("chatInput").value = "";
+        document.getElementById("chatSendButton").disabled = true;
+        return;
+    }
+
+    try {
+        const response = await fetch(memberChatAPI.start, {
+            method: "POST",
+            headers: memberChatHeaders(true),
+            body: JSON.stringify({ staffUserId })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Imeshindikana kuanzisha mazungumzo.");
+        }
+
+        closeStaffPicker();
+
+        if (result.conversation) {
+            pendingStaffChat = null;
+            await loadMemberConversations();
+
+            await openMemberChat(
+                result.conversation._id || result.conversation.id
+            );
+
+            return;
+        }
+
+        pendingStaffChat = result.staff;
+        activeChatId = null;
+        memberChatMessages = [];
+
+        const chatContainer = document.getElementById("memberChat");
+        if (chatContainer) {
+            chatContainer.classList.add("has-active-chat");
+        }
+
+        document.getElementById("chatHeader").innerHTML = `
+            <div class="chat-avatar">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div class="chat-person-name">
+                <strong>${contactEscape(result.staff.fullName)}</strong>
+                <small>${contactEscape(result.staff.role)}</small>
+            </div>
+        `;
+
+        document.getElementById("chatMessages").innerHTML = `
+            <div class="chat-empty">
+                <strong>Karibu kuwasiliana na ${contactEscape(result.staff.fullName)}</strong>
+                <p>Andika ujumbe wako hapa chini kuanza mazungumzo.</p>
+            </div>
+        `;
+
+        document.getElementById("chatInput").value = "";
+        document.getElementById("chatSendButton").disabled = true;
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+function printFinanceReport() {
+    window.print();
+}
+
+
+function toggleUserMenu(event) {
+    event.stopPropagation();
+
+    document
+        .getElementById("userDropdown")
+        .classList.toggle("show");
+}
+
+// Funga dropdown mtu akibonyeza nje yake
+document.addEventListener("click", function(event) {
+    const userMenu = document.getElementById("userMenu");
+    const dropdown = document.getElementById("userDropdown");
+
+    if (userMenu && !userMenu.contains(event.target)) {
+        dropdown.classList.remove("show");
+    }
+});
+
+// Log Out
+function logout() {
+    window.location.href = "index.html";
+}
+
+
+// ======================================
+// DASHBOARD STATISTICS - DATA HALISI
+// ======================================
+
+async function loadDashboardStats() {
+
+    const token = sessionStorage.getItem("muuminiToken");
+
+    if (!token) return;
+
+    const headers = {
+        Authorization: `Bearer ${token}`
+    };
+
+    const setStat = (id, value) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    };
+
+    // DOCUMENTS
+    setStat(
+        "dashboardDocumentsCount",
+        typeof documentsData !== "undefined"
+            ? documentsData.length
+            : 0
+    );
+
+    // MATUKIO
+    // Bado hakuna chanzo cha matukio kilichothibitishwa.
+    setStat("dashboardEventsCount", 0);
+
+    // SADAKA HALISI
+    try {
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/muumini/offerings",
+            { headers }
+        );
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            const total = (result.offerings || []).reduce(
+                (sum, item) => sum + Number(item.amount || 0),
+                0
+            );
+
+            setStat(
+                "dashboardSadakaTotal",
+                "TSh " + total.toLocaleString("en-US")
+            );
+        }
+
+    } catch (error) {
+        console.error("Dashboard Sadaka:", error);
+    }
+
+    // MATANGAZO MAPYA YA LEO
+    try {
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/muumini/announcements",
+            { headers }
+        );
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            const today = new Date().toISOString().slice(0, 10);
+
+            const count = (result.announcements || []).filter(item =>
+                String(item.date || "").slice(0, 10) === today
+            ).length;
+
+            setStat("dashboardAnnouncementsCount", count);
+        }
+
+    } catch (error) {
+        console.error("Dashboard Matangazo:", error);
+    }
+
+    // SMS AMBAZO MUUMINI BADO HAJAZISOMA
+    try {
+        const response = await fetch(
+            memberChatAPI.conversations,
+            { headers: memberChatHeaders() }
+        );
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            const unreadTotal = (result.conversations || []).reduce(
+                (total, chat) => {
+
+                    const lastReadAt = chat.memberLastReadAt
+                        ? new Date(chat.memberLastReadAt).getTime()
+                        : 0;
+
+                    const unread = (chat.messages || []).filter(message =>
+                        message.senderRole !== "member" &&
+                        new Date(message.sentAt || 0).getTime() > lastReadAt
+                    ).length;
+
+                    return total + unread;
+                },
+                0
+            );
+
+            setStat("dashboardSmsCount", unreadTotal);
+        }
+
+    } catch (error) {
+        console.error("Dashboard SMS:", error);
+    }
+
+}
+
+// ======================================
+loadMemberProfile().then(() => {
+    loadDashboardStats();
+}).catch(error => {
+    console.error("Dashboard initialization:", error);
+});
+</script>
+
+<style>
+.new-staff-chat-button {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 10050;
+    width: 62px;
+    height: 62px;
+    border: 0;
+    border-radius: 50%;
+    background: #0d6efd;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.25);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.new-staff-chat-button span {
+    position: absolute;
+    right: 4px;
+    top: 1px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.staff-picker-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 10060;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.staff-picker-modal.show {
+    display: flex;
+}
+
+.staff-picker-box {
+    background: white;
+    width: min(440px, 100%);
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.staff-picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.staff-picker-header button {
+    border: 0;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#staffPickerSearch {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 12px 0;
+    box-sizing: border-box;
+}
+
+.staff-picker-item {
+    display: flex;
+    width: 100%;
+    text-align: left;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    background: white;
+    cursor: pointer;
+}
+
+.staff-picker-item:hover {
+    background: #f3f6fa;
+}
+
+.staff-picker-item strong {
+    display: block;
+}
+
+.staff-picker-item small {
+    color: #666;
+}
+
+@media(max-width:600px) {
+    .new-staff-chat-button {
+        right: 18px;
+        bottom: 18px;
+        width: 56px;
+        height: 56px;
+    }
+}
+
+/* MAREKEBISHO YA MPANGILIO WA MAWASILIANO */
+.member-chat {
+    min-height: 0;
+}
+
+.chat-sidebar {
+    min-height: 0;
+}
+
+.chat-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.chat-window {
+    min-height: 0;
+    height: 100%;
+}
+
+.chat-messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.chat-compose {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.new-staff-chat-button {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    margin: 10px 16px 16px auto;
+    font-size: 19px;
+}
+
+@media(max-width:600px) {
+    .new-staff-chat-button {
+        right: auto;
+        bottom: auto;
+        width: 48px;
+        height: 48px;
+        margin: 10px 16px 16px auto;
+    }
+}
+</style>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

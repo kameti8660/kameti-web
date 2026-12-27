@@ -1,0 +1,1251 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<title>KKKT SHIA KAMETI | Official Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+:root{
+ --navy:#071b35;
+ --navy2:#102c50;
+ --gold:#d9ad58;
+ --cream:#f8f7f3;
+ --white:#fff;
+ --text:#263449;
+ --muted:#7b8491;
+ --border:#e9e8e3;
+ --shadow:0 20px 55px rgba(7,27,53,.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:'Inter',sans-serif;
+ color:var(--text);
+ background:#fff;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+
+/* CONTAINER */
+.container{
+ width:96%;
+ max-width:1600px;
+ margin:0 auto;
+}
+
+/* TOP BAR */
+.topbar{
+ background:var(--navy);
+ color:#dce5f1;
+ padding:10px 0;
+ font-size:10px;
+}
+.topbar-inner{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ width:100%;
+}
+.topbar-social{
+ display:flex;
+ align-items:center;
+ gap:20px;
+}
+.topbar-social a{transition:.3s}
+.topbar-social a:hover{color:var(--gold)}
+
+/* HEADER */
+header{
+ position:sticky;
+ top:0;
+ z-index:1000;
+ background:rgba(255,255,255,.98);
+ box-shadow:0 5px 25px rgba(0,0,0,.045);
+}
+.header-inner{
+ min-height:82px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+ width:100%;
+}
+
+/* LOGO - LEFT */
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ flex-shrink:0;
+ margin-right:auto;
+}
+.brand img{
+ width:53px;
+ height:53px;
+ object-fit:contain;
+}
+.brand strong{
+ display:block;
+ color:var(--navy);
+ font-size:14px;
+ font-weight:900;
+ letter-spacing:.3px;
+}
+.brand small{
+ display:block;
+ margin-top:5px;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+/* NAVIGATION - CENTER */
+nav{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.nav-links{
+ display:flex;
+ align-items:center;
+ list-style:none;
+ gap:29px;
+}
+.nav-links a{
+ color:#596476;
+ font-size:11px;
+ font-weight:700;
+ transition:.3s;
+ white-space:nowrap;
+}
+.nav-links a:hover,
+.nav-links a.active{color:#bd9141}
+.nav-links a.active{position:relative}
+.nav-links a.active:after{
+ content:"";
+ position:absolute;
+ bottom:-10px;
+ left:0;
+ width:100%;
+ height:2px;
+ background:var(--gold);
+}
+
+/* HEADER ACTIONS - RIGHT */
+.header-actions{
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ gap:12px;
+ flex-shrink:0;
+ margin-left:auto;
+}
+.lang-btn{
+ border:1px solid var(--border);
+ background:#fff;
+ color:var(--navy);
+ padding:11px 13px;
+ border-radius:5px;
+ font-size:10px;
+ font-weight:800;
+}
+.member-btn{
+ background:var(--navy);
+ color:#fff;
+ padding:13px 17px;
+ border-radius:4px;
+ font-size:10px;
+ font-weight:800;
+ transition:.3s;
+ white-space:nowrap;
+}
+.member-btn:hover{
+ background:var(--gold);
+ color:var(--navy);
+}
+.menu-toggle{
+ display:none;
+ width:42px;
+ height:42px;
+ border:0;
+ border-radius:5px;
+ background:var(--navy);
+ color:#fff;
+ font-size:17px;
+}
+
+/* HERO */
+.hero{
+ background:var(--cream);
+ padding:65px 0 75px;
+ overflow:hidden;
+}
+.hero-grid{
+ display:grid;
+ grid-template-columns:1fr 1.05fr;
+ align-items:center;
+ gap:55px;
+}
+.hero-content{padding:25px 0}
+.eyebrow{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ color:#b58a42;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:2.5px;
+ margin-bottom:22px;
+}
+.eyebrow:before{
+ content:"";
+ width:32px;
+ height:2px;
+ background:var(--gold);
+}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ color:var(--navy);
+ font-size:clamp(40px,5vw,66px);
+ line-height:1.13;
+ letter-spacing:-1.5px;
+ margin-bottom:22px;
+}
+.hero h1 span{color:#b78b42}
+.hero p{
+ color:#687487;
+ font-size:13px;
+ line-height:2;
+ max-width:510px;
+}
+.hero-buttons{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:11px;
+ padding:15px 21px;
+ font-size:10px;
+ font-weight:800;
+ border-radius:4px;
+ transition:.3s;
+}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--navy);color:#fff}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:var(--gold);color:var(--navy)}
+.hero-visual{
+ position:relative;
+ min-height:510px;
+}
+.hero-photo{
+ position:absolute;
+ inset:0 0 0 35px;
+ width:calc(100% - 35px);
+ height:100%;
+ object-fit:cover;
+ border-radius:5px;
+}
+.hero-visual:before{
+ content:"";
+ position:absolute;
+ z-index:1;
+ width:150px;
+ height:150px;
+ border:2px solid var(--gold);
+ top:-18px;
+ right:-18px;
+}
+.hero-note{
+ position:absolute;
+ z-index:2;
+ bottom:25px;
+ left:0;
+ background:var(--navy);
+ color:#fff;
+ padding:22px 25px;
+ max-width:245px;
+ box-shadow:var(--shadow);
+}
+.hero-note i{
+ color:var(--gold);
+ font-size:20px;
+ margin-bottom:12px;
+}
+.hero-note strong{
+ display:block;
+ font-family:'Playfair Display',serif;
+ font-size:18px;
+}
+.hero-note small{
+ display:block;
+ color:#c2ccda;
+ font-size:10px;
+ margin-top:7px;
+ line-height:1.7;
+}
+
+/* INFO STRIP */
+.info-strip{background:var(--navy);color:#fff}
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+}
+.info-item{
+ display:flex;
+ align-items:center;
+ gap:17px;
+ padding:25px 23px;
+ border-right:1px solid rgba(255,255,255,.12);
+}
+.info-item:last-child{border:0}
+.info-item i{font-size:25px;color:var(--gold)}
+.info-item strong{
+ display:block;
+ font-size:11px;
+ margin-bottom:6px;
+}
+.info-item small{font-size:10px;color:#b9c5d5}
+
+/* COMMON */
+section{padding:85px 0}
+.section-top{margin-bottom:40px}
+.section-top.center{text-align:center}
+.section-top small{
+ color:#b58a42;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:2.5px;
+}
+.section-top h2{
+ font-family:'Playfair Display',serif;
+ color:var(--navy);
+ font-size:clamp(29px,4vw,42px);
+ line-height:1.25;
+ margin:13px 0;
+}
+.section-top p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+ max-width:590px;
+}
+.section-top.center p{margin:auto}
+
+/* ABOUT */
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:75px;
+}
+.about-visual{
+ position:relative;
+ padding:0 25px 25px 0;
+}
+.about-visual img{
+ width:100%;
+ height:430px;
+ object-fit:cover;
+ border-radius:4px;
+ position:relative;
+ z-index:1;
+}
+.about-visual:after{
+ content:"";
+ position:absolute;
+ right:0;
+ bottom:0;
+ width:75%;
+ height:75%;
+ background:#f2eadb;
+}
+.about-content{position:relative;z-index:2}
+.about-content .section-top{margin-bottom:20px}
+.about-content p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:2;
+}
+.about-points{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:17px;
+ margin:25px 0 30px;
+}
+.about-points div{
+ color:var(--navy);
+ font-size:11px;
+ font-weight:700;
+}
+.about-points i{color:#bd9141;margin-right:8px}
+
+/* MINISTRIES */
+.ministries{background:var(--cream)}
+.ministry-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.ministry-card{
+ background:#fff;
+ border:1px solid var(--border);
+ padding:29px 25px;
+ border-radius:4px;
+ transition:.3s;
+}
+.ministry-card:hover{
+ transform:translateY(-6px);
+ box-shadow:var(--shadow);
+ border-color:var(--gold);
+}
+.ministry-icon{
+ width:52px;
+ height:52px;
+ display:grid;
+ place-items:center;
+ background:#f8f0e2;
+ color:#b58a42;
+ font-size:21px;
+ margin-bottom:20px;
+ border-radius:4px;
+}
+.ministry-card h3{
+ font-size:14px;
+ color:var(--navy);
+ margin-bottom:10px;
+}
+.ministry-card p{
+ font-size:11px;
+ line-height:1.9;
+ color:var(--muted);
+}
+
+/* VERSE */
+.verse{
+ padding:85px 20px;
+ text-align:center;
+ background:
+ linear-gradient(rgba(7,27,53,.91),rgba(7,27,53,.93)),
+ url('https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1600&q=80') center/cover;
+ color:#fff;
+}
+.verse i{
+ font-size:29px;
+ color:var(--gold);
+ margin-bottom:20px;
+}
+.verse h2{
+ max-width:850px;
+ margin:auto;
+ font-family:'Playfair Display',serif;
+ font-size:clamp(24px,4vw,38px);
+ line-height:1.5;
+}
+.verse p{
+ margin-top:20px;
+ color:var(--gold);
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+
+/* SCHEDULE */
+.schedule-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.schedule-card{
+ padding:25px;
+ border:1px solid var(--border);
+ display:flex;
+ gap:16px;
+ border-radius:4px;
+ transition:.3s;
+}
+.schedule-card:hover{
+ border-color:var(--gold);
+ box-shadow:var(--shadow);
+}
+.schedule-icon{
+ width:48px;
+ height:48px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ background:var(--navy);
+ color:var(--gold);
+ border-radius:4px;
+ font-size:19px;
+}
+.schedule-card h3{
+ font-size:12px;
+ color:var(--navy);
+ margin:3px 0 9px;
+}
+.schedule-card strong{font-size:10px;color:#b58a42}
+.schedule-card p{
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.7;
+ margin-top:9px;
+}
+
+/* EVENTS */
+.events-section{background:var(--cream)}
+.events-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:25px;
+}
+.event-card{
+ background:#fff;
+ display:grid;
+ grid-template-columns:42% 58%;
+ min-height:230px;
+ border:1px solid var(--border);
+ border-radius:4px;
+ overflow:hidden;
+ transition:.3s;
+}
+.event-card:hover{
+ box-shadow:var(--shadow);
+ transform:translateY(-4px);
+}
+.event-card img{
+ width:100%;
+ height:100%;
+ min-height:230px;
+ object-fit:cover;
+}
+.event-body{padding:24px}
+.event-body small{
+ font-size:9px;
+ color:#b58a42;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.event-body h3{
+ font-family:'Playfair Display',serif;
+ color:var(--navy);
+ font-size:18px;
+ margin:12px 0;
+}
+.event-body p{
+ font-size:10px;
+ color:var(--muted);
+ line-height:1.9;
+}
+.event-body a{
+ display:inline-block;
+ margin-top:17px;
+ color:var(--navy);
+ font-size:10px;
+ font-weight:900;
+}
+
+/* LEADERS */
+.leaders-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+.leader-card{
+ background:#fff;
+ border:1px solid var(--border);
+ text-align:center;
+}
+.leader-card img{
+ width:100%;
+ height:300px;
+ object-fit:cover;
+ background:var(--cream);
+}
+.leader-info{padding:20px}
+.leader-info h3{
+ font-size:13px;
+ color:var(--navy);
+ margin-bottom:8px;
+}
+.leader-info p{
+ font-size:10px;
+ color:#b58a42;
+ font-weight:700;
+}
+
+/* CTA */
+.cta{background:var(--gold);padding:55px 0}
+.cta-inner{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+}
+.cta h2{
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ color:var(--navy);
+}
+.cta p{
+ font-size:11px;
+ color:#414958;
+ margin-top:10px;
+}
+.cta a{
+ background:var(--navy);
+ color:#fff;
+ padding:16px 23px;
+ border-radius:4px;
+ font-size:10px;
+ font-weight:900;
+ white-space:nowrap;
+}
+
+/* FOOTER */
+footer{
+ background:#06152b;
+ color:#fff;
+ padding:65px 0 20px;
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr 1fr;
+ gap:35px;
+}
+.footer-brand img{width:58px;margin-bottom:15px}
+.footer-brand h3{font-size:14px;margin-bottom:12px}
+.footer-brand p,
+.footer-column a{
+ color:#aebbd0;
+ font-size:10px;
+ line-height:2;
+}
+.footer-column h4{
+ color:var(--gold);
+ font-size:11px;
+ margin-bottom:18px;
+}
+.footer-column ul{list-style:none}
+.footer-column li{margin-bottom:9px}
+.footer-column a:hover{color:var(--gold)}
+.footer-bottom{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ border-top:1px solid rgba(255,255,255,.1);
+ margin-top:45px;
+ padding-top:20px;
+ color:#91a0b6;
+ font-size:9px;
+}
+
+/* TABLET */
+@media(max-width:1050px){
+ .container{width:95%}
+ .nav-links{gap:15px}
+ .nav-links a{font-size:10px}
+ .header-inner{gap:15px}
+ .brand strong{font-size:12px}
+ .hero-grid{gap:30px}
+ .hero-visual{min-height:450px}
+ .event-card{grid-template-columns:1fr}
+ .event-card img{height:190px;min-height:190px}
+}
+
+/* MOBILE MENU */
+@media(max-width:800px){
+ .container{width:92%}
+ .header-inner{min-height:72px}
+ .menu-toggle{display:block}
+ nav{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:72px;
+  left:0;
+  width:100%;
+  background:#fff;
+  padding:12px 5% 22px;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  box-shadow:var(--shadow);
+ }
+ .nav-links.open{display:flex}
+ .nav-links li{border-bottom:1px solid var(--border)}
+ .nav-links a{display:block;padding:15px 0}
+ .nav-links a.active:after{display:none}
+ .header-actions{margin-left:auto}
+ .hero-grid{grid-template-columns:1fr}
+ .hero{padding:45px 0 60px}
+ .hero-content{padding:10px 0}
+ .hero-visual{
+  min-height:390px;
+  margin:10px 0 0 15px;
+ }
+ .info-grid{grid-template-columns:1fr}
+ .info-item{
+  border-right:0;
+  border-bottom:1px solid rgba(255,255,255,.12);
+ }
+ .about-grid{grid-template-columns:1fr;gap:35px}
+ .about-visual img{height:350px}
+ .ministry-grid,
+ .schedule-grid{grid-template-columns:repeat(2,1fr)}
+ .leaders-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+ .cta-inner{align-items:flex-start;flex-direction:column}
+}
+
+/* SMALL MOBILE */
+@media(max-width:520px){
+ .container{width:90%}
+ .topbar-social{display:none}
+ .topbar{font-size:9px}
+ .header-inner{gap:8px}
+ .brand{gap:7px}
+ .brand img{width:43px;height:43px}
+ .brand strong{font-size:11px}
+ .brand small{font-size:8px}
+ .member-btn{display:none}
+ .lang-btn{padding:10px}
+ .hero h1{font-size:43px}
+ .hero p{font-size:12px}
+ .hero-visual{min-height:310px}
+ .hero-note{padding:15px;max-width:205px;bottom:12px}
+ .hero-note strong{font-size:15px}
+ section{padding:65px 0}
+ .about-visual img{height:290px}
+ .about-points{gap:15px}
+ .ministry-grid,
+ .schedule-grid,
+ .events-grid,
+ .leaders-grid{grid-template-columns:1fr}
+ .event-card{grid-template-columns:40% 60%}
+ .event-card img{height:100%;min-height:220px}
+ .event-body{padding:17px}
+ .event-body h3{font-size:15px}
+ .leader-card img{height:300px}
+ .footer-grid{grid-template-columns:1fr;gap:28px}
+ .footer-bottom{flex-direction:column;text-align:center}
+ .cta h2{font-size:25px}
+}
+/* NAV KAMA ABOUT */
+.topbar{padding:9px 0}
+.topbar-social{gap:19px;font-size:11px}
+.topbar .container,header .container{width:calc(100% - 56px);max-width:none}
+.brand{gap:11px}
+.brand strong{font-size:14px}
+.brand small{color:#78869a}
+.nav-links a{font-size:11px}
+.lang-btn{border-color:#e8edf3;transition:.3s}
+.lang-btn:hover{border-color:var(--gold)}
+.member-btn{display:inline-flex;align-items:center;gap:7px}
+
+@media(max-width:800px){
+ .topbar-social{display:none}
+ .topbar .container,header .container{width:calc(100% - 30px)}
+}
+@media(max-width:520px){
+ .brand strong{font-size:11px}
+ .member-btn{display:none}
+}
+
+.register-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:2px;
+ background:var(--gold);
+ color:var(--navy);
+ border:1px solid var(--gold);
+ padding:4px 7px;
+ border-radius:4px;
+ font-size:10px;
+ font-weight:800;
+ white-space:nowrap;
+ transition:.3s;
+}
+.register-btn:hover{
+ background:var(--navy);
+ border-color:var(--navy);
+ color:#fff;
+ transform:translateY(-2px);
+ box-shadow:0 2px 2px rgba(7,27,53,.18);
+}
+
+/* Simu ndogo: onyesha icon tu */
+@media(max-width:520px){
+ .register-btn{padding:4px}
+ .register-btn span{display:none}
+}
+ 
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+ <div class="container topbar-inner">
+  <span data-i18n="welcome">KARIBU UJIUNGE NASI | KKKT SHIA KAMETI</span>
+  <div class="topbar-social">
+   <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+   <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+   <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+   <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+ </div>
+</div>
+
+<header>
+ <div class="container header-inner">
+  <a href="index.html" class="brand">
+   <img src="logo.png" alt="KKKT Logo">
+   <div>
+    <strong>KKKT SHIA KAMETI</strong>
+    <small data-i18n="brand_sub">KANISA LETU, IMANI YETU</small>
+   </div>
+  </a>
+
+  <nav>
+   <ul class="nav-links" id="navMenu">
+    <li><a href="index.html" class="active" data-i18n="home">Mwanzo</a></li>
+    <li><a href="event.html" data-i18n="events">Matukio</a></li>
+    <li><a href="about.html" data-i18n="about">Kuhusu Sisi</a></li>
+    <li><a href="muumini_login.html" data-i18n="member">Taarifa Zangu</a></li>
+    <li><a href="contact.html" data-i18n="contact">Mawasiliano</a></li>
+   </ul>
+  </nav>
+
+  <div class="header-actions">
+    <a href="jisajili.html" class="register-btn" aria-label="Jisajili">
+ <i class="fas fa-user-plus"></i>
+ <span data-i18n="register">Jisajili</span>
+</a>
+   <button class="lang-btn" id="languageBtn">
+    <i class="fas fa-globe"></i>
+    <span id="languageLabel">SW</span>
+    <i class="fas fa-chevron-down"></i>
+   </button>
+   <a href="muumini_login.html" class="member-btn">
+    <i class="fas fa-user"></i>
+    <span data-i18n="member">Taarifa Zangu</span>
+   </a>
+   <button class="menu-toggle" id="menuToggle" aria-label="Fungua menyu">
+    <i class="fas fa-bars"></i>
+   </button>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="hero-content">
+   <div class="eyebrow" data-i18n="hero_label">KARIBU NYUMBANI KWA BWANA</div>
+   <h1 data-i18n="hero_title">Mahali pa Imani,<br><span>Upendo na Matumaini.</span></h1>
+   <p data-i18n="hero_desc">
+    Karibu KKKT Shia Kameti. Ungana nasi katika kumwabudu Mungu,
+    kujifunza Neno lake na kushirikiana katika kujenga jamii
+    yenye upendo na imani katika Kristo Yesu.
+   </p>
+   <div class="hero-buttons">
+    <a href="about.html" class="btn btn-gold">
+     <span data-i18n="discover">FAHAMU KUHUSU KANISA LETU</span>
+     <i class="fas fa-arrow-right"></i>
+    </a>
+    <a href="event.html" class="btn btn-dark">
+     <i class="fas fa-calendar-alt"></i>
+     <span data-i18n="join">MATUKIO YETU</span>
+    </a>
+   </div>
+  </div>
+
+  <div class="hero-visual">
+   <img class="hero-photo"
+    src="hero.jpg"
+    alt="Kanisa">
+   <div class="hero-note">
+    <i class="fas fa-cross"></i>
+    <strong data-i18n="hero_note">Imani. Upendo. Umoja.</strong>
+    <small data-i18n="hero_note_desc">Tunakua pamoja katika Kristo Yesu.</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- QUICK INFO -->
+<div class="info-strip">
+ <div class="container info-grid">
+  <div class="info-item">
+   <i class="fas fa-church"></i>
+   <div><strong data-i18n="quick1">IBADA KUU</strong><small data-i18n="quick1desc">Kila Jumapili | 06:30 - 09:30</small></div>
+  </div>
+  <div class="info-item">
+   <i class="fas fa-praying-hands"></i>
+   <div><strong data-i18n="quick2">MAOMBI</strong><small data-i18n="quick2desc">Tumuombe Mungu pamoja</small></div>
+  </div>
+  <div class="info-item">
+   <i class="fas fa-location-dot"></i>
+   <div><strong data-i18n="quick3">MAHALI</strong><small>kkkt ush, Shia Kameti, Tanzania</small></div>
+  </div>
+ </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+ <div class="container about-grid">
+  <div class="about-visual">
+   <img src="kanisa.png" alt="Kanisa letu">
+  </div>
+  <div class="about-content">
+   <div class="section-top">
+    <small data-i18n="about_label">KUHUSU KANISA LETU</small>
+    <h2 data-i18n="about_title">Tunakua Pamoja Katika Kristo.</h2>
+   </div>
+   <p data-i18n="about_desc">
+    KKKT Shia Kameti ni jumuiya ya waumini inayojikita katika
+    kumwabudu Mungu, kuhubiri Injili, kuimarisha ushirika na
+    kuhudumia jamii kwa upendo wa Kristo.
+   </p>
+   <div class="about-points">
+    <div><i class="fas fa-check-circle"></i><span data-i18n="point1">Imani Katika Kristo</span></div>
+    <div><i class="fas fa-check-circle"></i><span data-i18n="point2">Umoja na Upendo</span></div>
+    <div><i class="fas fa-check-circle"></i><span data-i18n="point3">Maisha ya Maombi</span></div>
+    <div><i class="fas fa-check-circle"></i><span data-i18n="point4">Huduma kwa Jamii</span></div>
+   </div>
+   <a href="about.html" class="btn btn-gold">
+    <span data-i18n="readmore">SOMA ZAIDI</span><i class="fas fa-arrow-right"></i>
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- MINISTRIES -->
+<section class="ministries">
+ <div class="container">
+  <div class="section-top center">
+   <small data-i18n="services_label">HUDUMA ZETU</small>
+   <h2 data-i18n="services_title">Tunachokifanya Kanisani</h2>
+   <p data-i18n="services_desc">Tunajenga maisha ya kiroho na kuimarisha jamii kupitia huduma mbalimbali.</p>
+  </div>
+
+  <div class="ministry-grid">
+   <div class="ministry-card">
+    <div class="ministry-icon"><i class="fas fa-book-bible"></i></div>
+    <h3 data-i18n="srv1">Ibada na Mafundisho</h3>
+    <p data-i18n="srv1d">Kujifunza Neno la Mungu na kumwabudu katika roho na kweli.</p>
+   </div>
+   <div class="ministry-card">
+    <div class="ministry-icon"><i class="fas fa-users"></i></div>
+    <h3 data-i18n="srv2">Umoja wa Vijana</h3>
+    <p data-i18n="srv2d">Kuwaandaa vijana kuwa viongozi wenye maadili na imani.</p>
+   </div>
+   <div class="ministry-card">
+    <div class="ministry-icon"><i class="fas fa-hands-holding-circle"></i></div>
+    <h3 data-i18n="srv3">Umoja wa Wanawake</h3>
+    <p data-i18n="srv3d">Kuimarisha familia, maombi na ushirika wa wanawake.</p>
+   </div>
+   <div class="ministry-card">
+    <div class="ministry-icon"><i class="fas fa-child"></i></div>
+    <h3 data-i18n="srv4">Shule ya Jumapili</h3>
+    <p data-i18n="srv4d">Kuwalea watoto katika msingi wa Neno la Mungu.</p>
+   </div>
+   <div class="ministry-card">
+    <div class="ministry-icon"><i class="fas fa-music"></i></div>
+    <h3 data-i18n="srv5">Sifa na Kuabudu</h3>
+    <p data-i18n="srv5d">Kumtukuza Mungu kupitia nyimbo na vyombo vya muziki.</p>
+   </div>
+   <div class="ministry-card">
+    <div class="ministry-icon"><i class="fas fa-heart"></i></div>
+    <h3 data-i18n="srv6">Huduma za Jamii</h3>
+    <p data-i18n="srv6d">Kusaidia na kuwajali wenye mahitaji katika jamii.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- BIBLE VERSE -->
+<section class="verse">
+ <i class="fas fa-cross"></i>
+ <h2 data-i18n="verse">Tazama, jinsi ilivyo vyema, na kupendeza, ndugu wakae pamoja kwa umoja.</h2>
+ <p data-i18n="verse_ref">ZABURI 133:1</p>
+</section>
+
+<!-- WORSHIP SCHEDULE -->
+<section>
+ <div class="container">
+  <div class="section-top center">
+   <small data-i18n="schedule_label">UNGANA NASI</small>
+   <h2 data-i18n="schedule_title">Ratiba za Ibada</h2>
+   <p data-i18n="schedule_desc">Karibu tushirikiane katika ibada, maombi na kujifunza Neno la Mungu.</p>
+  </div>
+  <div class="schedule-grid">
+   <div class="schedule-card">
+    <div class="schedule-icon"><i class="fas fa-church"></i></div>
+    <div><h3 data-i18n="sch1">Ibada Kuu ya Jumapili</h3><strong>06:30 AM - 09:30 AM</strong><p data-i18n="sch1d">Sifa, kuabudu na Neno la Mungu.</p></div>
+   </div>
+   <div class="schedule-card">
+    <div class="schedule-icon"><i class="fas fa-sun"></i></div>
+    <div><h3>MORNING GLORY</h3><strong data-i18n="sch2time">Jumatatu | 06:00 AM</strong><p data-i18n="sch2d">Maombi na kujifunza Biblia.</p></div>
+   </div>
+   <div class="schedule-card">
+    <div class="schedule-icon"><i class="fas fa-moon"></i></div>
+    <div><h3>EVENING GLORY</h3><strong data-i18n="sch3time">Jumanne | 04:00 PM</strong><p data-i18n="sch3d">Maombi na kujifunza Biblia.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events-section">
+ <div class="container">
+  <div class="section-top center">
+   <small data-i18n="events_label">MATUKIO YA KANISA</small>
+   <h2 data-i18n="events_title">Matukio na Programu Zetu</h2>
+   <p data-i18n="events_desc">Fuatilia matukio na shughuli mbalimbali za kanisa letu.</p>
+  </div>
+  <div class="events-grid">
+   <article class="event-card">
+    <img src="familia.jpg" alt="Semina ya familia">
+    <div class="event-body">
+     <small data-i18n="event1cat">SEMINA</small>
+     <h3 data-i18n="event1">Semina ya Familia</h3>
+     <p data-i18n="event1d">Programu maalum inayolenga kujenga familia imara kiroho na kijamii.</p>
+     <a href="event.html" data-i18n="eventmore">TAZAMA ZAIDI →</a>
+    </div>
+   </article>
+   <article class="event-card">
+    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="Ibada na sifa">
+    <div class="event-body">
+     <small data-i18n="event2cat">IBADA MAALUM</small>
+     <h3 data-i18n="event2">Ibada na Sifa</h3>
+     <p data-i18n="event2d">Ungana nasi katika kumsifu na kumwabudu Mungu kwa pamoja.</p>
+     <a href="event.html" data-i18n="eventmore">TAZAMA ZAIDI →</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section>
+ <div class="container">
+  <div class="section-top center">
+   <small data-i18n="leaders_label">UONGOZI WETU</small>
+   <h2 data-i18n="leaders_title">Viongozi wa Kanisa</h2>
+   <p data-i18n="leaders_desc">Viongozi wanaosimamia na kuongoza huduma mbalimbali za kanisa.</p>
+  </div>
+  <div class="leaders-grid">
+   <div class="leader-card">
+    <img src="shao.png" alt="Mchungaji">
+    <div class="leader-info"><h3 data-i18n="leader1">Mchungaji Kiongozi</h3><p data-i18n="role1">Mchungaji wa Usharika</p></div>
+   </div>
+   <div class="leader-card">
+    <img src="mawi.png" alt="Kiongozi">
+    <div class="leader-info"><h3 data-i18n="leader2">Mchungaji Msaidizi</h3><p data-i18n="role2">Mchungaji Msaidizi</p></div>
+   </div>
+   <div class="leader-card">
+    <img src="olotu.png" alt="Mzee wa kanisa">
+    <div class="leader-info"><h3 data-i18n="leader3">Mwinjilisti</h3><p data-i18n="role3">Mwinjilisti na Mzee wa Mtaa</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+ <div class="container cta-inner">
+  <div>
+   <h2 data-i18n="cta_title">Karibu Uwe Sehemu ya Familia Yetu.</h2>
+   <p data-i18n="cta_desc">Tunafurahi kuwa na wewe katika safari ya imani.</p>
+  </div>
+  <a href="contact.html" data-i18n="cta_btn">WASILIANA NASI →</a>
+ </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <img src="logo.png" alt="KKKT">
+    <h3>KKKT SHIA KAMETI</h3>
+    <p data-i18n="footer_desc">Kuhubiri Injili, kuimarisha imani na kujenga jamii yenye upendo katika Kristo.</p>
+   </div>
+   <div class="footer-column">
+    <h4 data-i18n="footer_links">VIUNGO VYA HARAKA</h4>
+    <ul>
+     <li><a href="index.html" data-i18n="home">Mwanzo</a></li>
+     <li><a href="event.html" data-i18n="events">Matukio</a></li>
+     <li><a href="about.html" data-i18n="about">Kuhusu Sisi</a></li>
+     <li><a href="contact.html" data-i18n="contact">Mawasiliano</a></li>
+    </ul>
+   </div>
+   <div class="footer-column">
+    <h4 data-i18n="footer_contact">MAWASILIANO</h4>
+    <ul>
+     <li><a href="#"><i class="fas fa-location-dot"></i> Shia - Kameti</a></li>
+     <li><a href="tel:+255000000000"><i class="fas fa-phone"></i> Wasiliana nasi</a></li>
+     <li><a href="mailto:info@kkktkameti.com"><i class="fas fa-envelope"></i> Email</a></li>
+    </ul>
+   </div>
+   <div class="footer-column">
+    <h4 data-i18n="footer_social">TUFUATE</h4>
+    <ul>
+     <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+     <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+     <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+     <li><a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <p>© 2026 KKKT SHIA KAMETI. <span data-i18n="copyright">Haki zote zimehifadhiwa.</span></p>
+   <p data-i18n="footer_motto">IMANI • UPENDO • UMOJA</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+/* MOBILE MENU */
+const menuToggle=document.getElementById('menuToggle');
+const navMenu=document.getElementById('navMenu');
+
+menuToggle.addEventListener('click',()=>{
+ navMenu.classList.toggle('open');
+ const icon=menuToggle.querySelector('i');
+ icon.classList.toggle('fa-bars');
+ icon.classList.toggle('fa-xmark');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  navMenu.classList.remove('open');
+  const icon=menuToggle.querySelector('i');
+  icon.classList.add('fa-bars');
+  icon.classList.remove('fa-xmark');
+ });
+});
+
+/* LANGUAGE */
+const translations={
+ sw:{
+  welcome:"KARIBU UJIUNGE NASI | KKKT SHIA KAMETI",
+  brand_sub:"KANISA LETU, IMANI YETU",
+  home:"Mwanzo",events:"Matukio",about:"Kuhusu Sisi",member:"Taarifa Zangu",contact:"Mawasiliano",
+  hero_label:"KARIBU NYUMBANI KWA BWANA",
+  hero_title:'Mahali pa Imani,<br><span>Upendo na Matumaini.</span>',
+  hero_desc:"Karibu KKKT Shia Kameti. Ungana nasi katika kumwabudu Mungu, kujifunza Neno lake na kushirikiana katika kujenga jamii yenye upendo na imani katika Kristo Yesu.",
+  discover:"KUHUSU KANISA LETU",join:"MATUKIO YETU",
+  register:"Jisajili",
+  hero_note:"Imani. Upendo. Umoja.",hero_note_desc:"Tunakua pamoja katika Kristo Yesu.",
+  quick1:"IBADA KUU",quick1desc:"Kila Jumapili | 06:30 - 09:30",quick2:"MAOMBI",quick2desc:"Tumuombe Mungu pamoja",quick3:"MAHALI",
+  about_label:"KUHUSU KANISA LETU",about_title:"Tunakua Pamoja Katika Kristo.",
+  about_desc:"KKKT Shia Kameti ni jumuiya ya waumini inayojikita katika kumwabudu Mungu, kuhubiri Injili, kuimarisha ushirika na kuhudumia jamii kwa upendo wa Kristo.",
+  point1:"Imani Katika Kristo",point2:"Umoja na Upendo",point3:"Maisha ya Maombi",point4:"Huduma kwa Jamii",readmore:"SOMA ZAIDI",
+  services_label:"HUDUMA ZETU",services_title:"Tunachokifanya Kanisani",services_desc:"Tunajenga maisha ya kiroho na kuimarisha jamii kupitia huduma mbalimbali.",
+  srv1:"Ibada na Mafundisho",srv1d:"Kujifunza Neno la Mungu na kumwabudu katika roho na kweli.",
+  srv2:"Umoja wa Vijana",srv2d:"Kuwaandaa vijana kuwa viongozi wenye maadili na imani.",
+  srv3:"Umoja wa Wanawake",srv3d:"Kuimarisha familia, maombi na ushirika wa wanawake.",
+  srv4:"Shule ya Jumapili",srv4d:"Kuwalea watoto katika msingi wa Neno la Mungu.",
+  srv5:"Sifa na Kuabudu",srv5d:"Kumtukuza Mungu kupitia nyimbo na vyombo vya muziki.",
+  srv6:"Huduma za Jamii",srv6d:"Kusaidia na kuwajali wenye mahitaji katika jamii.",
+  verse:"Tazama, jinsi ilivyo vyema, na kupendeza, ndugu wakae pamoja kwa umoja.",verse_ref:"ZABURI 133:1",
+  schedule_label:"UNGANA NASI",schedule_title:"Ratiba za Ibada",schedule_desc:"Karibu tushirikiane katika ibada, maombi na kujifunza Neno la Mungu.",
+  sch1:"Ibada Kuu ya Jumapili",sch1d:"Sifa, kuabudu na Neno la Mungu.",
+  sch2time:"Jumatatu | 06:00 AM <br> Alhamisi | 06:00 AM",sch2d:"Maombi na kujifunza Biblia.",
+  sch3time:"Jumanne | 04:00 PM <br> Jumatano | 04:00 PM",sch3d:"Maombi na kujifunza Biblia.",
+  events_label:"MATUKIO YA KANISA",events_title:"Matukio na Programu Zetu",events_desc:"Fuatilia matukio na shughuli mbalimbali za kanisa letu.",
+  event1cat:"SEMINA",event1:"Semina ya Familia",event1d:"Programu maalum inayolenga kujenga familia imara kiroho na kijamii.",
+  event2cat:"IBADA MAALUM",event2:"Ibada na Sifa",event2d:"Ungana nasi katika kumsifu na kumwabudu Mungu kwa pamoja.",eventmore:"TAZAMA ZAIDI →",
+  leaders_label:"UONGOZI WETU",leaders_title:"Viongozi wa Kanisa",leaders_desc:"Viongozi wanaosimamia na kuongoza huduma mbalimbali za kanisa.",
+  leader1:"Mchungaji Kiongozi",role1:"Godlisten Shao",leader2:"Mchungaji Msaidizi",role2:"Robson Mawi",leader3:"Mwinjilisti",role3:"Goodluck Olotu",
+  cta_title:"Karibu Uwe Sehemu ya Familia Yetu.",cta_desc:"Tunafurahi kuwa na wewe katika safari ya imani.",cta_btn:"WASILIANA NASI →",
+  footer_desc:"Kuhubiri Injili, kuimarisha imani na kujenga jamii yenye upendo katika Kristo.",
+  footer_links:"VIUNGO VYA HARAKA",footer_contact:"MAWASILIANO",footer_social:"TUFUATE",
+  copyright:"Haki zote zimehifadhiwa.",footer_motto:"IMANI • UPENDO • UMOJA"
+ },
+ en:{
+  welcome:"WELCOME & JOIN US | KKKT SHIA KAMETI",
+  brand_sub:"OUR CHURCH, OUR FAITH",
+  home:"Home",events:"Events",about:"About Us",member:"My Information",contact:"Contact",
+  hero_label:"WELCOME TO THE HOUSE OF THE LORD",
+  register:"Register",
+  hero_title:'A Place of Faith,<br><span>Love and Hope.</span>',
+  hero_desc:"Welcome to KKKT Shia Kameti. Join us in worshipping God, learning His Word and building a loving community rooted in faith in Jesus Christ.",
+  discover:"DISCOVER OUR CHURCH",join:"OUR EVENTS",
+  hero_note:"Faith. Love. Unity.",hero_note_desc:"Growing together in Jesus Christ.",
+  quick1:"MAIN SERVICE",quick1desc:"Every Sunday | 06:30 - 09:30",quick2:"PRAYER",quick2desc:"Let us pray together",quick3:"LOCATION",
+  about_label:"ABOUT OUR CHURCH",about_title:"Growing Together in Christ.",
+  about_desc:"KKKT Shia Kameti is a community of believers committed to worshipping God, preaching the Gospel, strengthening fellowship and serving the community through Christ's love.",
+  point1:"Faith in Christ",point2:"Unity and Love",point3:"Prayer Life",point4:"Community Service",readmore:"READ MORE",
+  services_label:"OUR MINISTRIES",services_title:"What We Do at Church",services_desc:"We nurture spiritual growth and strengthen our community through various ministries.",
+  srv1:"Worship and Teaching",srv1d:"Learning God's Word and worshipping Him in spirit and truth.",
+  srv2:"Youth Fellowship",srv2d:"Preparing young people to become leaders with faith and values.",
+  srv3:"Women's Fellowship",srv3d:"Strengthening families, prayer and fellowship among women.",
+  srv4:"Sunday School",srv4d:"Raising children on the foundation of God's Word.",
+  srv5:"Praise and Worship",srv5d:"Glorifying God through songs and musical instruments.",
+  srv6:"Community Outreach",srv6d:"Supporting and caring for people in need.",
+  verse:"How good and pleasant it is when God's people live together in unity.",verse_ref:"PSALM 133:1",
+  schedule_label:"JOIN US",schedule_title:"Worship Schedule",schedule_desc:"Join us for worship, prayer and studying the Word of God.",
+  sch1:"Main Sunday Service",sch1d:"Praise, worship and the Word of God.",
+  sch2time:"Monday | 06:00 AM",sch2d:"Prayer and Bible study.",
+  sch3time:"Tuesday | 04:00 PM",sch3d:"Prayer and Bible study.",
+  events_label:"CHURCH EVENTS",events_title:"Our Events and Programs",events_desc:"Follow the various events and activities of our church.",
+  event1cat:"SEMINAR",event1:"Family Seminar",event1d:"A special program focused on building spiritually and socially strong families.",
+  event2cat:"SPECIAL WORSHIP",event2:"Worship and Praise",event2d:"Join us in praising and worshipping God together.",eventmore:"LEARN MORE →",
+  leaders_label:"OUR LEADERSHIP",leaders_title:"Church Leadership",leaders_desc:"Meet the leaders overseeing and guiding our church ministries.",
+  leader1:"Lead Pastor",role1:"Godlisten Shao",leader2:"Assistant Pastor",role2:"Robson Mawi",leader3:"Evangelist",role3:"Goodluck Olotu",
+  cta_title:"Become Part of Our Church Family.",cta_desc:"We are delighted to have you on this journey of faith.",cta_btn:"CONTACT US →",
+  footer_desc:"Preaching the Gospel, strengthening faith and building a loving community in Christ.",
+  footer_links:"QUICK LINKS",footer_contact:"CONTACT",footer_social:"FOLLOW US",
+  copyright:"All rights reserved.",footer_motto:"FAITH • LOVE • UNITY"
+ }
+};
+
+let currentLanguage=localStorage.getItem('preferred_language')||'sw';
+
+function applyLanguage(language){
+ if(!translations[language])return;
+ currentLanguage=language;
+ document.documentElement.lang=language;
+
+ document.querySelectorAll('[data-i18n]').forEach(element=>{
+  const key=element.dataset.i18n;
+  if(translations[language][key]!==undefined){
+   element.innerHTML=translations[language][key];
+  }
+ });
+
+ document.getElementById('languageLabel').textContent=language.toUpperCase();
+ localStorage.setItem('preferred_language',language);
+}
+
+document.getElementById('languageBtn').addEventListener('click',()=>{
+ applyLanguage(currentLanguage==='sw'?'en':'sw');
+});
+
+applyLanguage(currentLanguage);
+</script>
+</body>
+</html>

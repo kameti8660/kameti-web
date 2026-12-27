@@ -1,0 +1,1386 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<title>Mawasiliano | KKKT SHIA KAMETI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+ --navy:#071b35;
+ --navy2:#102c50;
+ --gold:#d9ad58;
+ --light:#f5f7fb;
+ --white:#fff;
+ --text:#263449;
+ --muted:#78869a;
+ --border:#e8edf3;
+ --shadow:0 15px 40px rgba(7,27,53,.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:'Inter',sans-serif;
+ color:var(--text);
+ background:var(--white);
+ line-height:1.7;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+.container{width:min(1200px,92%);margin:auto}
+
+/* TOPBAR */
+.topbar{
+ background:var(--navy);
+ color:#dce4ef;
+ font-size:12px;
+ padding:9px 0;
+}
+
+.topbar-content{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+
+.topbar-social{display:flex;gap:15px}
+.topbar-social a{transition:.3s}
+.topbar-social a:hover{color:var(--gold)}
+
+/* HEADER */
+header{
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ box-shadow:0 4px 20px rgba(0,0,0,.04);
+}
+
+.header-content{
+ min-height:85px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ flex-shrink:0;
+}
+
+.brand img{
+ width:54px;
+ height:54px;
+ object-fit:contain;
+}
+
+.brand-text strong{
+ display:block;
+ font-size:17px;
+ color:var(--navy);
+ font-weight:900;
+ letter-spacing:.5px;
+ line-height:1.3;
+}
+
+.brand-text span{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ letter-spacing:1.5px;
+ font-weight:700;
+}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:27px;
+ list-style:none;
+}
+
+.nav-links a{
+ font-size:12px;
+ font-weight:700;
+ color:var(--text);
+ position:relative;
+ transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{color:var(--gold)}
+
+.nav-links a.active:after{
+ content:'';
+ position:absolute;
+ bottom:-12px;
+ left:0;
+ width:100%;
+ height:2px;
+ background:var(--gold);
+}
+
+.header-actions{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.language-btn{
+ border:1px solid var(--border);
+ background:white;
+ color:var(--navy);
+ padding:9px 12px;
+ border-radius:5px;
+ cursor:pointer;
+ font-size:11px;
+ font-weight:800;
+}
+
+.member-btn{
+ background:var(--navy);
+ color:white;
+ padding:11px 16px;
+ border-radius:5px;
+ font-size:11px;
+ font-weight:800;
+ transition:.3s;
+}
+
+.member-btn:hover{background:var(--gold);color:var(--navy)}
+
+.menu-toggle{
+ display:none;
+ border:0;
+ background:var(--navy);
+ color:white;
+ width:40px;
+ height:40px;
+ border-radius:5px;
+ cursor:pointer;
+ font-size:17px;
+}
+
+/* HERO */
+.hero{
+ min-height:40px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ background:
+ linear-gradient(90deg,rgba(7,27,53,.96),rgba(7,27,53,.75),rgba(7,27,53,.4)),
+ url('hero.jpg');
+ background-size:cover;
+ background-position:center;
+ color:white;
+}
+
+.hero-content{
+ max-width:750px;
+ padding:55px 0;
+}
+
+.hero-label{
+ display:inline-block;
+ color:var(--gold);
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:3px;
+ margin-bottom:20px;
+}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(42px,6vw,70px);
+ line-height:1.13;
+ margin-bottom:22px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+ color:#d9e1ec;
+ max-width:620px;
+ font-size:15px;
+ margin-bottom:30px;
+}
+
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+
+.btn-primary,.btn-outline{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ padding:14px 23px;
+ border-radius:5px;
+ font-size:12px;
+ font-weight:800;
+ transition:.3s;
+}
+
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover{background:white}
+
+.btn-outline{border:1px solid rgba(255,255,255,.6);color:white}
+.btn-outline:hover{background:white;color:var(--navy)}
+
+/* SECTION */
+section{padding:90px 0}
+
+.section-heading{
+ text-align:center;
+ max-width:700px;
+ margin:0 auto 45px;
+}
+
+.section-heading span{
+ color:var(--gold);
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+
+.section-heading h2{
+ font-family:'Playfair Display',serif;
+ color:var(--navy);
+ font-size:clamp(30px,4vw,42px);
+ line-height:1.25;
+ margin:10px 0 13px;
+}
+
+.section-heading p{color:var(--muted);font-size:14px}
+
+/* CONTACT CARDS */
+.contact-section{background:var(--light)}
+
+.contact-cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+ margin-bottom:55px;
+}
+
+.contact-card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:30px 25px;
+ box-shadow:var(--shadow);
+ transition:.3s;
+}
+
+.contact-card:hover{transform:translateY(-6px)}
+
+.contact-icon{
+ width:52px;
+ height:52px;
+ border-radius:7px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#fbf5e9;
+ color:var(--gold);
+ font-size:21px;
+ margin-bottom:20px;
+}
+
+.contact-card h3{
+ color:var(--navy);
+ font-size:16px;
+ margin-bottom:8px;
+}
+
+.contact-card p{
+ color:var(--muted);
+ font-size:13px;
+}
+
+.contact-card a{
+ color:var(--navy2);
+ font-weight:700;
+ word-break:break-word;
+}
+
+/* CONTACT MAIN */
+.contact-layout{
+ display:grid;
+ grid-template-columns:.85fr 1.15fr;
+ gap:30px;
+ align-items:start;
+}
+
+.contact-info-panel{
+ background:var(--navy);
+ color:white;
+ padding:38px;
+ border-radius:8px;
+ min-height:100%;
+}
+
+.contact-info-panel h3{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ margin-bottom:12px;
+}
+
+.contact-info-panel>p{
+ color:#c3cfdf;
+ font-size:13px;
+ margin-bottom:30px;
+}
+
+.info-item{
+ display:flex;
+ gap:15px;
+ margin:22px 0;
+ align-items:flex-start;
+}
+
+.info-item i{
+ color:var(--gold);
+ font-size:17px;
+ margin-top:5px;
+ width:20px;
+}
+
+.info-item strong{
+ display:block;
+ font-size:12px;
+ margin-bottom:3px;
+}
+
+.info-item span{
+ color:#c3cfdf;
+ font-size:12px;
+}
+
+.contact-social{
+ display:flex;
+ gap:12px;
+ margin-top:30px;
+}
+
+.contact-social a{
+ width:38px;
+ height:38px;
+ border:1px solid rgba(255,255,255,.2);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ border-radius:5px;
+ color:white;
+ transition:.3s;
+}
+
+.contact-social a:hover{background:var(--gold);color:var(--navy)}
+
+.contact-form{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:38px;
+ box-shadow:var(--shadow);
+}
+
+.contact-form h3{
+ font-family:'Playfair Display',serif;
+ color:var(--navy);
+ font-size:27px;
+ margin-bottom:8px;
+}
+
+.form-intro{
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:25px;
+}
+
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+
+.form-group{margin-bottom:18px}
+
+.form-group.full{grid-column:1/-1}
+
+.form-group label{
+ display:block;
+ color:var(--navy);
+ font-size:11px;
+ font-weight:800;
+ margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+ width:100%;
+ padding:13px 14px;
+ border:1px solid var(--border);
+ border-radius:5px;
+ outline:none;
+ color:var(--text);
+ background:#fbfcfe;
+ font-size:12px;
+ transition:.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+ border-color:var(--gold);
+ background:white;
+ box-shadow:0 0 0 3px rgba(217,173,88,.1);
+}
+
+.form-group textarea{
+ min-height:140px;
+ resize:vertical;
+}
+
+.submit-btn{
+ border:0;
+ background:var(--navy);
+ color:white;
+ padding:14px 24px;
+ border-radius:5px;
+ font-size:12px;
+ font-weight:800;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.submit-btn:hover{background:var(--gold);color:var(--navy)}
+
+.form-status{
+ margin-top:15px;
+ font-size:12px;
+ font-weight:600;
+}
+
+/* MAP */
+.map-section{background:white}
+
+.map-box{
+ min-height:320px;
+ border-radius:8px;
+ border:1px solid var(--border);
+ background:
+ linear-gradient(rgba(7,27,53,.78),rgba(7,27,53,.78)),
+ url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=80');
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:30px;
+ color:white;
+}
+
+.map-content i{font-size:35px;color:var(--gold);margin-bottom:15px}
+.map-content h3{font-family:'Playfair Display',serif;font-size:27px;margin-bottom:8px}
+.map-content p{font-size:13px;color:#dce4ef;margin-bottom:20px}
+
+.map-link{
+ display:inline-block;
+ padding:12px 20px;
+ background:var(--gold);
+ color:var(--navy);
+ border-radius:5px;
+ font-size:11px;
+ font-weight:800;
+}
+
+/* CTA */
+.cta-section{
+ background:var(--gold);
+ padding:65px 0;
+}
+
+.cta-content{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:25px;
+}
+
+.cta-content h2{
+ font-family:'Playfair Display',serif;
+ color:var(--navy);
+ font-size:clamp(25px,4vw,36px);
+}
+
+.cta-content p{color:#263449;font-size:13px;margin-top:8px}
+
+.cta-btn{
+ background:var(--navy);
+ color:white;
+ padding:14px 23px;
+ border-radius:5px;
+ font-size:12px;
+ font-weight:800;
+ white-space:nowrap;
+}
+
+/* FOOTER */
+footer{
+ background:#06152b;
+ color:white;
+ padding:65px 0 20px;
+}
+
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr 1fr;
+ gap:35px;
+ padding-bottom:45px;
+}
+
+.footer-brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:17px;
+}
+
+.footer-brand img{width:52px;height:52px;object-fit:contain}
+
+.footer-brand strong{
+ display:block;
+ font-size:15px;
+ font-weight:900;
+}
+
+.footer-brand span{
+ display:block;
+ color:#9cabc0;
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.footer-about p{
+ color:#9cabc0;
+ font-size:12px;
+ max-width:290px;
+}
+
+.footer-column h4{
+ color:var(--gold);
+ font-size:12px;
+ margin-bottom:18px;
+ letter-spacing:.5px;
+}
+
+.footer-column ul{list-style:none}
+
+.footer-column li{margin-bottom:10px}
+
+.footer-column a{
+ color:#9cabc0;
+ font-size:12px;
+ transition:.3s;
+}
+
+.footer-column a:hover{color:var(--gold)}
+
+.footer-bottom{
+ border-top:1px solid rgba(255,255,255,.1);
+ padding-top:20px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ color:#8392a8;
+ font-size:11px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+ .nav-links{gap:15px}
+ .nav-links a{font-size:11px}
+ .header-actions{gap:7px}
+ .member-btn{padding:10px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+
+
+@media(max-width:520px){
+ .topbar-content{font-size:10px}
+ .topbar-social{gap:10px}
+ .brand img{width:43px;height:43px}
+ .brand-text strong{font-size:13px}
+ .brand-text span{font-size:8px}
+ .header-content{min-height:75px}
+ .nav-links{top:75px}
+ .member-btn{display:none}
+ .hero{min-height:500px}
+ .hero-content{padding:75px 0}
+ .hero h1{font-size:42px}
+ .hero p{font-size:13px}
+ section{padding:65px 0}
+ .contact-cards{grid-template-columns:1fr}
+ .contact-form,.contact-info-panel{padding:25px 20px}
+ .form-grid{grid-template-columns:1fr;gap:0}
+ .form-group.full{grid-column:auto}
+ .cta-content{flex-direction:column;align-items:flex-start}
+ .footer-grid{grid-template-columns:1fr}
+ .footer-bottom{flex-direction:column;text-align:center}
+}
+@media(max-width:800px){
+ .menu-toggle{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:85px;
+  left:0;
+  width:100%;
+  background:white;
+  padding:20px 4%;
+  box-shadow:0 15px 20px rgba(0,0,0,.08);
+  flex-direction:column;
+  align-items:flex-start;
+  gap:18px;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a.active:after{display:none}
+ .contact-layout{grid-template-columns:1fr}
+ .contact-cards{grid-template-columns:1fr 1fr}
+ .hero{min-height:320px}
+ .hero-content{padding:45px 0}
+}
+
+@media(max-width:520px){
+ .hero{min-height:300px}
+ .hero-content{padding:40px 0}
+ .hero h1{font-size:36px}
+ .hero p{font-size:13px}
+}
+
+/* ===== TOPBAR, HEADER NA NAV KAMA ABOUT ===== */
+body{overflow-x:hidden}
+.topbar{padding:9px 0;font-size:10px;color:#dce5f1}
+.topbar .container,header .container{width:calc(100% - 56px);max-width:none;margin:0 auto}
+.top-social{display:flex;align-items:center;gap:19px;font-size:11px}
+.top-social a:hover{color:var(--gold)}
+header{background:rgba(255,255,255,.98);box-shadow:0 5px 25px rgba(0,0,0,.045)}
+.header-content{min-height:82px}
+.brand{gap:11px;margin-right:auto}
+.brand img{width:53px;height:53px}
+.brand-name strong{display:block;color:var(--navy);font-size:14px;font-weight:900;letter-spacing:.3px}
+.brand-name small{display:block;margin-top:5px;color:var(--muted);font-size:9px;letter-spacing:1.5px}
+header nav{margin:0 auto}
+.nav-links{gap:29px}
+.nav-links a{font-size:11px;color:#596476}
+.nav-links a:hover,.nav-links a.active{color:#bd9141}
+.nav-links a.active:after{bottom:-10px}
+.header-actions{margin-left:auto;justify-content:flex-end}
+.lang-btn{border:1px solid var(--border);background:#fff;color:var(--navy);padding:11px 13px;border-radius:5px;font-size:10px;font-weight:800;cursor:pointer}
+.member-btn{display:inline-flex;align-items:center;gap:7px;padding:13px 17px;border-radius:4px;font-size:10px}
+.menu-toggle{width:42px;height:42px}
+ 
+/* ===== HERO KAMA ABOUT ===== */
+.page-hero{min-height:650px;position:relative;display:flex;align-items:center;overflow:hidden;background:#f8f7f3;color:var(--navy);padding:0}
+.page-hero:after{content:"";position:absolute;top:10%;right:2.7%;width:45.5%;height:82%;border-radius:5px;z-index:1;
+ background:url('hero.jpg') center/cover no-repeat}
+.page-hero:before{content:"";position:absolute;top:7%;right:1.6%;width:150px;height:150px;border:2px solid var(--gold);z-index:2;pointer-events:none}
+.page-hero .container{position:relative;z-index:3}
+.page-hero-content{width:48%;max-width:600px;padding:75px 0;position:relative;z-index:4}
+.hero-label{display:flex;align-items:center;gap:11px;color:#b58a42;font-size:10px;font-weight:900;letter-spacing:2.8px;margin-bottom:27px}
+.hero-label:before{content:"";width:35px;height:2px;background:var(--gold);flex-shrink:0}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(43px,5.2vw,70px);line-height:1.15;letter-spacing:-1.8px;margin-bottom:23px}
+.page-hero h1 span{color:#b9914c}
+.page-hero p{color:#697789;font-size:13px;line-height:2.1;max-width:530px}
+.breadcrumb{display:flex;align-items:center;gap:12px;margin:30px 0;font-size:11px;color:#78869a}
+.breadcrumb a{color:#b58a42;font-weight:700}
+.breadcrumb i{font-size:9px;color:var(--gold)}
+.page-hero .btn-outline{color:var(--navy);border-color:var(--navy)}
+.page-hero .btn-outline:hover{background:var(--navy);color:#fff}
+ 
+/* ===== RAMANI ===== */
+.map-frame{width:100%;height:420px;border:0;border-radius:8px;display:block}
+.map-actions{text-align:center;margin-top:20px}
+ 
+/* ===== KITUFE CHA WHATSAPP ===== */
+.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:1500;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:31px;box-shadow:0 8px 25px rgba(0,0,0,.25);animation:elea 2.5s ease-in-out infinite}
+@keyframes elea{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none}}
+ 
+/* ===== SIMU NA TABLET ===== */
+@media(max-width:1050px){
+ .nav-links{gap:15px}
+ .page-hero{min-height:560px}
+ .page-hero:after{width:46%;height:78%}
+}
+@media(max-width:800px){
+ .top-social{display:none}
+ .topbar .container,header .container{width:calc(100% - 30px)}
+ header nav{margin:0}
+ .header-content{min-height:72px}
+ .nav-links{top:72px;gap:0;padding:12px 5% 22px;align-items:stretch}
+ .nav-links li{border-bottom:1px solid var(--border)}
+ .nav-links a{display:block;padding:15px 0}
+ .page-hero{display:block;min-height:auto;padding:55px 0 35px}
+ .page-hero-content{width:100%;max-width:650px;padding:15px 0 35px}
+ .page-hero:after{position:relative;display:block;top:auto;right:auto;width:90%;height:350px;margin:0 auto}
+ .page-hero:before{top:auto;bottom:350px;right:2%;width:110px;height:110px}
+}
+@media(max-width:520px){
+ .brand img{width:43px;height:43px}
+ .brand-name strong{font-size:11px}
+ .brand-name small{font-size:8px}
+ .member-btn{display:none}
+ .page-hero{padding:40px 0 25px}
+ .page-hero h1{font-size:42px}
+ .page-hero:after{height:270px}
+ .page-hero:before{bottom:270px;width:85px;height:85px}
+ .map-frame{height:320px}
+}
+
+.register-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:2px;
+ background:var(--gold);
+ color:var(--navy);
+ border:1px solid var(--gold);
+ padding:4px 7px;
+ border-radius:4px;
+ font-size:10px;
+ font-weight:800;
+ white-space:nowrap;
+ transition:.3s;
+}
+.register-btn:hover{
+ background:var(--navy);
+ border-color:var(--navy);
+ color:#fff;
+ transform:translateY(-2px);
+ box-shadow:0 2px 2px rgba(7,27,53,.18);
+}
+
+/* Simu ndogo: onyesha icon tu */
+@media(max-width:520px){
+ .register-btn{padding:4px}
+ .register-btn span{display:none}
+}
+ 
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+ <div class="container topbar-content">
+  <span data-i18n="topbarText">Karibu KKKT SHIA KAMETI | Ibada, Imani na Ushirika</span>
+  <div class="top-social">
+   <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+   <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+   <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+   <a href="#" aria-label="Whatsapp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+ </div>
+</div>
+ 
+<!-- HEADER -->
+<header>
+ <div class="container header-content">
+  <a href="index.html" class="brand">
+   <img src="logo.png" alt="KKKT Logo">
+   <div class="brand-name">
+    <strong>KKKT SHIA KAMETI</strong>
+    <small data-i18n="brandSubtitle">KANISA LA KIINJILI LA KILUTHERI</small>
+   </div>
+  </a>
+ 
+  <nav>
+   <ul class="nav-links" id="navMenu">
+    <li><a href="index.html" data-i18n="navHome">Mwanzo</a></li>
+    <li><a href="event.html" data-i18n="navEvents">Matukio</a></li>
+    <li><a href="about.html" data-i18n="navAbout">Kuhusu Sisi</a></li>
+    <li><a href="muumini_login.html" data-i18n="navMember">Taarifa Zangu</a></li>
+    <li><a href="contact.html" class="active" data-i18n="navContact">Mawasiliano</a></li>
+   </ul>
+  </nav>
+ 
+  <div class="header-actions">
+    
+    <a href="jisajili.html" class="register-btn" aria-label="Jisajili">
+ <i class="fas fa-user-plus"></i>
+ <span data-i18n="register">Jisajili</span>
+</a>
+   <button class="lang-btn" id="languageBtn">
+    <i class="fas fa-globe"></i>
+    <span id="languageLabel">SW</span>
+    <i class="fas fa-chevron-down"></i>
+   </button>
+   <a href="muumini_login.html" class="member-btn">
+    <i class="fas fa-user"></i>
+    <span data-i18n="navMember">Taarifa Zangu</span>
+   </a>
+   <button class="menu-toggle" id="menuToggle" aria-label="Fungua menyu">
+    <i class="fas fa-bars"></i>
+   </button>
+  </div>
+ </div>
+</header>
+ 
+<!-- HERO -->
+<section class="page-hero">
+ <div class="container">
+  <div class="page-hero-content">
+   <div class="hero-label" data-i18n="heroLabel">TUKO PAMOJA KATIKA IMANI</div>
+   <h1 data-i18n="heroTitle">Wasiliana <span>Nasi</span></h1>
+   <p data-i18n="heroText">Tunathamini mawasiliano yako. Tuandikie, tupigie simu au tembelea kanisa letu kwa maombi, ushauri na taarifa mbalimbali.</p>
+   <div class="breadcrumb">
+    <a href="index.html" data-i18n="navHome">Mwanzo</a>
+    <i class="fas fa-chevron-right"></i>
+    <span data-i18n="navContact">Mawasiliano</span>
+   </div>
+   <div class="hero-buttons">
+    <a href="#contactForm" class="btn-primary" data-i18n="heroButton">Tuma Ujumbe <i class="fas fa-arrow-right"></i></a>
+    <a href="#contactDetails" class="btn-outline" data-i18n="heroButton2">Taarifa za Mawasiliano</a>
+   </div>
+  </div>
+ </div>
+</section>
+ 
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contactDetails">
+ <div class="container">
+
+  <div class="section-heading">
+   <span data-i18n="sectionEyebrow">MAWASILIANO YETU</span>
+   <h2 data-i18n="sectionTitle">Tungependa Kusikia Kutoka Kwako</h2>
+   <p data-i18n="sectionText">
+    Kwa maswali, maombi, ushauri au taarifa nyingine, tumia njia zifuatazo kuwasiliana nasi.
+   </p>
+  </div>
+
+  <div class="contact-cards">
+
+   <div class="contact-card">
+    <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+    <h3 data-i18n="addressTitle">Mahali Tulipo</h3>
+    <p data-i18n="addressText">mjohoroni, kameti</p>
+   </div>
+
+   <div class="contact-card">
+    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+    <h3 data-i18n="phoneTitle">Simu</h3>
+    <p data-i18n="phoneText">Weka namba rasmi ya kanisa hapa.</p>
+   </div>
+
+   <div class="contact-card">
+    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+    <h3 data-i18n="emailTitle">Barua Pepe</h3>
+    <p data-i18n="emailText">Weka barua pepe rasmi ya kanisa hapa.</p>
+   </div>
+
+  </div>
+
+  <div class="contact-layout">
+
+   <!-- CONTACT INFORMATION -->
+   <div class="contact-info-panel">
+    <h3 data-i18n="infoTitle">Tuwasiliane</h3>
+
+    <p data-i18n="infoText">
+     Kanisa letu linakaribisha mawasiliano yako. Tuko tayari kukuhudumia na kukusaidia katika safari yako ya imani.
+    </p>
+
+    <div class="info-item">
+     <i class="fas fa-location-dot"></i>
+     <div>
+      <strong data-i18n="infoAddressTitle">Anwani</strong>
+      <span data-i18n="infoAddress">KKKT Shia Kameti, Tanzania</span>
+     </div>
+    </div>
+
+    <div class="info-item">
+     <i class="fas fa-phone"></i>
+     <div>
+      <strong data-i18n="infoPhoneTitle">Simu ya Kanisa</strong>
+      <span data-i18n="infoPhone">Namba rasmi itaongezwa hapa</span>
+     </div>
+    </div>
+
+    <div class="info-item">
+     <i class="fas fa-envelope"></i>
+     <div>
+      <strong data-i18n="infoEmailTitle">Barua Pepe</strong>
+      <span data-i18n="infoEmail">Barua pepe rasmi itaongezwa hapa</span>
+     </div>
+    </div>
+
+    <div class="info-item">
+     <i class="fas fa-clock"></i>
+     <div>
+      <strong data-i18n="infoTimeTitle">Muda wa Huduma</strong>
+      <span data-i18n="infoTime">Wasiliana nasi kwa taarifa za huduma.</span>
+     </div>
+    </div>
+
+    <div class="contact-social">
+     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+     <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+     <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+   </div>
+
+   <!-- CONTACT FORM -->
+   <div class="contact-form" id="contactForm">
+    <h3 data-i18n="formTitle">Tutumie Ujumbe</h3>
+    <p class="form-intro" data-i18n="formIntro">
+     Jaza taarifa zako na ujumbe wako katika sehemu zilizo hapa chini.
+    </p>
+
+    <form id="messageForm">
+      <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+     <div class="form-grid">
+
+      <div class="form-group">
+       <label for="fullName" data-i18n="nameLabel">Jina Kamili *</label>
+       <input type="text" id="fullName" required placeholder="Andika jina lako">
+      </div>
+
+      <div class="form-group">
+       <label for="phone" data-i18n="formPhoneLabel">Namba ya Simu *</label>
+       <input type="tel" id="phone" required placeholder="Mfano: 07XXXXXXXX">
+      </div>
+
+      <div class="form-group">
+       <label for="email" data-i18n="formEmailLabel">Barua Pepe</label>
+       <input type="email" id="email" placeholder="example@email.com">
+      </div>
+
+      <div class="form-group">
+       <label for="subject" data-i18n="subjectLabel">Mada ya Ujumbe *</label>
+       <select id="subject" required>
+        <option value="" data-i18n="selectSubject">Chagua mada</option>
+        <option value="Maombi" data-i18n="optionPrayer">Maombi</option>
+        <option value="Ushauri" data-i18n="optionAdvice">Ushauri</option>
+        <option value="Taarifa" data-i18n="optionInformation">Taarifa</option>
+        <option value="Nyingine" data-i18n="optionOther">Nyingine</option>
+       </select>
+      </div>
+
+      <div class="form-group full">
+       <label for="message" data-i18n="messageLabel">Ujumbe Wako *</label>
+       <textarea id="message" required placeholder="Andika ujumbe wako hapa..."></textarea>
+      </div>
+
+     </div>
+
+     <button type="submit" class="submit-btn">
+      <i class="fas fa-paper-plane"></i>
+      <span data-i18n="sendButton">Tuma Ujumbe</span>
+     </button>
+
+     <p class="form-status" id="formStatus" aria-live="polite"></p>
+    </form>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+ <div class="container">
+
+  <div class="section-heading">
+   <span data-i18n="mapEyebrow">TUTEMBELEE</span>
+   <h2 data-i18n="mapTitle">Karibu Kanisani Kwetu</h2>
+   <p data-i18n="mapText">
+    Tunakukaribisha kushiriki nasi katika ibada na shughuli mbalimbali za kanisa.
+   </p>
+  </div>
+
+   <iframe class="map-frame" title="Ramani ya KKKT Shia Kameti"
+ src="https://www.google.com/maps?q=-3.3581651,37.4039016&z=17&hl=sw&output=embed"
+ loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<div class="map-actions">
+ <a class="map-link" target="_blank" rel="noopener" data-i18n="mapButton"
+  href="https://www.google.com/maps/search/?api=1&query=-3.3581651%2C37.4039016&query_place_id=ChIJA4DFoIHbORgR2kApDOI5p1M">Fungua Google Maps</a>
+</div>
+
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+ <div class="container cta-content">
+  <div>
+   <h2 data-i18n="ctaTitle">Karibu Katika Ushirika Wetu</h2>
+   <p data-i18n="ctaText">Tushirikiane katika kumtangaza Kristo na kujenga imani yetu.</p>
+  </div>
+
+  <a href="muumini_login.html" class="cta-btn" data-i18n="ctaButton">
+   <i class="fas fa-user"></i> Taarifa Zangu
+  </a>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div class="footer-about">
+    <div class="footer-brand">
+     <img src="logo.png" alt="KKKT Logo">
+     <div>
+      <strong>KKKT SHIA KAMETI</strong>
+      <span data-i18n="footerSubtitle">KANISA LA KIINJILI LA KILUTHERI</span>
+     </div>
+    </div>
+
+    <p data-i18n="footerAbout">
+     Tunajenga jamii yenye imani, upendo na mshikamano kupitia Neno la Mungu na huduma za Kikristo.
+    </p>
+   </div>
+
+   <div class="footer-column">
+    <h4 data-i18n="footerQuick">VIUNGANISHI</h4>
+    <ul>
+     <li><a href="index.html" data-i18n="navHome">Mwanzo</a></li>
+     <li><a href="about.html" data-i18n="navAbout">Kuhusu Sisi</a></li>
+     <li><a href="event.html" data-i18n="navEvents">Matukio</a></li>
+     <li><a href="contact.html" data-i18n="navContact">Mawasiliano</a></li>
+    </ul>
+   </div>
+
+   <div class="footer-column">
+    <h4 data-i18n="footerServices">HUDUMA</h4>
+    <ul>
+     <li><a href="muumini_login.html" data-i18n="footerMember">Taarifa za Msharika</a></li>
+     <li><a href="event.html" data-i18n="footerEvents">Ibada na Matukio</a></li>
+     <li><a href="contact.html" data-i18n="footerPrayer">Maombi na Ushauri</a></li>
+    </ul>
+   </div>
+
+   <div class="footer-column">
+    <h4 data-i18n="footerContact">MAWASILIANO</h4>
+    <ul>
+     <li><a href="contact.html"><i class="fas fa-location-dot"></i> Mjohoron, Kameti</a></li>
+     <li><a href="contact.html"><i class="fas fa-phone"></i> <span data-i18n="footerPhone">Wasiliana nasi</span></a></li>
+     <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-i18n="footerEmail">Barua pepe</span></a></li>
+    </ul>
+   </div>
+
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> KKKT SHIA KAMETI. <span data-i18n="copyright">Haki zote zimehifadhiwa.</span></span>
+   <span data-i18n="footerMotto">Imani • Upendo • Ushirika</span>
+  </div>
+
+ </div>
+</footer>
+
+<a class="whatsapp-float" target="_blank" rel="noopener" aria-label="Wasiliana nasi WhatsApp"
+   href="https://wa.me/255794318660?text=Habari%2C%20KKKT%20Shia%20Kameti">
+ <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+/* MOBILE MENU */
+const menuToggle = document.getElementById('menuToggle');
+const navMenu = document.getElementById('navMenu');
+
+menuToggle.addEventListener('click', () => {
+ navMenu.classList.toggle('open');
+
+ const icon = menuToggle.querySelector('i');
+ icon.classList.toggle('fa-bars');
+ icon.classList.toggle('fa-xmark');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+ link.addEventListener('click', () => {
+  navMenu.classList.remove('open');
+
+  const icon = menuToggle.querySelector('i');
+  icon.classList.add('fa-bars');
+  icon.classList.remove('fa-xmark');
+ });
+});
+
+/* LANGUAGE SYSTEM */
+const translations = {
+ sw:{
+  topbarText:"Karibu KKKT SHIA KAMETI | Ibada, Imani na Ushirika",
+  brandSubtitle:"KANISA LA KIINJILI LA KILUTHERI",
+  navHome:"Mwanzo",
+  navEvents:"Matukio",
+  navAbout:"Kuhusu Sisi",
+  navMember:"Taarifa Zangu",
+  navContact:"Mawasiliano",
+  memberBtn:'<i class="fas fa-user"></i> Taarifa Zangu',
+  register:"Jisajili",
+
+  heroLabel:"TUKO PAMOJA KATIKA IMANI",
+  heroTitle:"Wasiliana <span>Nasi</span>",
+  heroText:"Tunathamini mawasiliano yako. Tuandikie, tupigie simu au tembelea kanisa letu kwa maombi, ushauri na taarifa mbalimbali.",
+  heroButton:'Tuma Ujumbe <i class="fas fa-arrow-right"></i>',
+  heroButton2:"Taarifa za Mawasiliano",
+
+  sectionEyebrow:"MAWASILIANO YETU",
+  sectionTitle:"Tungependa Kusikia Kutoka Kwako",
+  sectionText:"Kwa maswali, maombi, ushauri au taarifa nyingine, tumia njia zifuatazo kuwasiliana nasi.",
+
+  addressTitle:"Mahali Tulipo",
+  addressText:"Mjohoroni, kameti",
+  phoneTitle:"Simu",
+  phoneText:"Mchungaji Godlisten Shao <br> 0754841865.",
+  emailTitle:"Barua Pepe",
+  emailText:"kkktshiakameti@gmail.com.",
+
+  infoTitle:"Tuwasiliane",
+  infoText:"Kanisa letu linakaribisha mawasiliano yako. Tuko tayari kukuhudumia na kukusaidia katika safari yako ya imani.",
+  infoAddressTitle:"Anwani",
+  infoAddress:"KKKT Shia Kameti, Tanzania",
+  infoPhoneTitle:"Simu ya Kanisa",
+  infoPhone:"Namba rasmi itaongezwa hapa",
+  infoEmailTitle:"Barua Pepe",
+  infoEmail:"Barua pepe rasmi itaongezwa hapa",
+  infoTimeTitle:"Muda wa Huduma",
+  infoTime:"Wasiliana nasi kwa taarifa za huduma.",
+
+  formTitle:"Tutumie Ujumbe",
+  formIntro:"Jaza taarifa zako na ujumbe wako katika sehemu zilizo hapa chini.",
+  nameLabel:"Jina Kamili *",
+  formPhoneLabel:"Namba ya Simu *",
+  formEmailLabel:"Barua Pepe",
+  subjectLabel:"Mada ya Ujumbe *",
+  selectSubject:"Chagua mada",
+  optionPrayer:"Maombi",
+  optionAdvice:"Ushauri",
+  optionInformation:"Taarifa",
+  optionOther:"Nyingine",
+  messageLabel:"Ujumbe Wako *",
+  sendButton:"Tuma Ujumbe",
+
+  mapEyebrow:"TUTEMBELEE",
+  mapTitle:"Karibu Kanisani Kwetu",
+  mapText:"Tunakukaribisha kushiriki nasi katika ibada na shughuli mbalimbali za kanisa.",
+  mapHeading:"KKKT SHIA KAMETI",
+  mapDescription:"Mjohoroni, kameti",
+  mapButton:'<i class="fas fa-location-arrow"></i> Fungua Google Maps',
+
+  ctaTitle:"Karibu Katika Ushirika Wetu",
+  ctaText:"Tushirikiane katika kumtangaza Kristo na kujenga imani yetu.",
+  ctaButton:'<i class="fas fa-user"></i> Taarifa Zangu',
+
+  footerSubtitle:"KANISA LA KIINJILI LA KILUTHERI",
+  footerAbout:"Tunajenga jamii yenye imani, upendo na mshikamano kupitia Neno la Mungu na huduma za Kikristo.",
+  footerQuick:"VIUNGANISHI",
+  footerServices:"HUDUMA",
+  footerMember:"Taarifa za Msharika",
+  footerEvents:"Ibada na Matukio",
+  footerPrayer:"Maombi na Ushauri",
+  footerContact:"MAWASILIANO",
+  footerPhone:"0754841865",
+  footerEmail:"kkktshiakameti@gmail.com",
+  copyright:"Haki zote zimehifadhiwa.",
+  footerMotto:"Imani • Upendo • Ushirika",
+
+  success:"Fomu imejazwa kikamilifu, lakini bado haijaunganishwa na mfumo wa kupokea ujumbe.",
+  error:"Tafadhali jaza sehemu zote zinazohitajika."
+ },
+
+ en:{
+  topbarText:"Welcome to KKKT SHIA KAMETI | Worship, Faith and Fellowship",
+  brandSubtitle:"EVANGELICAL LUTHERAN CHURCH",
+  navHome:"Home",
+  navEvents:"Events",
+  navAbout:"About Us",
+  navMember:"My Information",
+  navContact:"Contact",
+  memberBtn:'<i class="fas fa-user"></i> My Information',
+  register:"Register",
+
+  heroLabel:"UNITED TOGETHER IN FAITH",
+  heroTitle:"Contact <span>Us</span>",
+  heroText:"We value your communication. Write to us, call us or visit our church for prayers, guidance and other information.",
+  heroButton:'Send a Message <i class="fas fa-arrow-right"></i>',
+  heroButton2:"Contact Information",
+
+  sectionEyebrow:"OUR CONTACTS",
+  sectionTitle:"We Would Love to Hear From You",
+  sectionText:"For questions, prayers, advice or other information, use the following ways to reach us.",
+
+  addressTitle:"Our Location",
+  addressText:"Mjohoroni, kameti",
+  phoneTitle:"Phone",
+  phoneText:"Pastor Godlisten Shao <br> 0754841865.",
+  emailTitle:"Email Address",
+  emailText:"kkktshiakameti@gmail.com.",
+
+  infoTitle:"Get in Touch",
+  infoText:"Our church welcomes your communication. We are ready to serve and support you on your journey of faith.",
+  infoAddressTitle:"Address",
+  infoAddress:"KKKT Shia Kameti, Tanzania",
+  infoPhoneTitle:"Church Phone",
+  infoPhone:"Pastor Godlisten Shao <br> 0754841865.",
+  infoEmailTitle:"Email Address",
+  infoEmail:"kkktshiakameti@gmail.com",
+  infoTimeTitle:"Service Hours",
+  infoTime:"Contact us for service information.",
+
+  formTitle:"Send Us a Message",
+  formIntro:"Fill in your details and message in the fields below.",
+  nameLabel:"Full Name *",
+  formPhoneLabel:"Phone Number *",
+  formEmailLabel:"Email Address",
+  subjectLabel:"Message Subject *",
+  selectSubject:"Choose a subject",
+  optionPrayer:"Prayer",
+  optionAdvice:"Advice",
+  optionInformation:"Information",
+  optionOther:"Other",
+  messageLabel:"Your Message *",
+  sendButton:"Send Message",
+
+  mapEyebrow:"VISIT US",
+  mapTitle:"Welcome to Our Church",
+  mapText:"We welcome you to join us in worship and various church activities.",
+  mapHeading:"KKKT SHIA KAMETI",
+  mapDescription:"Mjohoroni, kameti",
+  mapButton:'<i class="fas fa-location-arrow"></i> Open Google Maps',
+
+  ctaTitle:"Welcome to Our Fellowship",
+  ctaText:"Let us work together to proclaim Christ and strengthen our faith.",
+  ctaButton:'<i class="fas fa-user"></i> My Information',
+
+  footerSubtitle:"EVANGELICAL LUTHERAN CHURCH",
+  footerAbout:"We build a community of faith, love and unity through God's Word and Christian services.",
+  footerQuick:"QUICK LINKS",
+  footerServices:"SERVICES",
+  footerMember:"Member Information",
+  footerEvents:"Worship and Events",
+  footerPrayer:"Prayer and Guidance",
+  footerContact:"CONTACT",
+  footerPhone:"0754841865.",
+  footerEmail:"kkktshiakameti@gmail.com",
+  copyright:"All rights reserved.",
+  footerMotto:"Faith • Love • Fellowship",
+
+  success:"The form has been completed, but it is not yet connected to a message receiving system.",
+  error:"Please complete all required fields."
+ }
+};
+
+let currentLanguage = localStorage.getItem('preferred_language') || 'sw';
+
+function applyLanguage(language){
+ if(!translations[language]) return;
+
+ currentLanguage = language;
+ document.documentElement.lang = language;
+
+ document.querySelectorAll('[data-i18n]').forEach(element=>{
+  const key = element.dataset.i18n;
+
+  if(translations[language][key] !== undefined){
+   element.innerHTML = translations[language][key];
+  }
+ });
+
+ document.getElementById('languageLabel').textContent = language.toUpperCase();
+ localStorage.setItem('preferred_language',language);
+}
+
+document.getElementById('languageBtn').addEventListener('click',()=>{
+ const nextLanguage = currentLanguage === 'sw' ? 'en' : 'sw';
+ applyLanguage(nextLanguage);
+});
+
+applyLanguage(currentLanguage);
+
+/* CONTACT FORM - WEB3FORMS */
+Object.assign(translations.sw,{
+ sending:"Inatuma...",
+ success:"Asante! Ujumbe wako umetumwa.",
+ fail:"Ujumbe haukutumwa. Jaribu tena au tupigie 0754841865."
+});
+Object.assign(translations.en,{
+ sending:"Sending...",
+ success:"Thank you! Your message has been sent.",
+ fail:"Your message was not sent. Try again or call 0754841865."
+});
+
+const messageForm = document.getElementById('messageForm');
+
+messageForm.addEventListener('submit', async e => {
+ e.preventDefault();
+ if(document.getElementById('website').value) return;
+
+ const status = document.getElementById('formStatus');
+ const button = messageForm.querySelector('.submit-btn');
+ const value = id => document.getElementById(id).value.trim();
+ const show = (key, color) => {
+  status.style.color = color;
+  status.textContent = translations[currentLanguage][key];
+ };
+
+ if(!value('fullName') || !value('phone') || !value('subject') || !value('message')){
+  show('error', '#c0392b');
+  return;
+ }
+
+ const data = {
+  access_key: 'a0690343-d63c-4107-963a-5c788f34a21c',
+  subject: 'Ujumbe wa tovuti: ' + value('subject'),
+  Jina: value('fullName'),
+  Simu: value('phone'),
+  Mada: value('subject'),
+  Ujumbe: value('message')
+ };
+ if(value('email')) data.email = value('email');
+
+ button.disabled = true;
+ show('sending', '#a47727');
+
+ try{
+  const response = await fetch('https://api.web3forms.com/submit', {
+   method: 'POST',
+   headers: {'Content-Type':'application/json', 'Accept':'application/json'},
+   body: JSON.stringify(data)
+  });
+  const result = await response.json();
+  if(!response.ok || !result.success) throw new Error(result.message);
+  show('success', '#1e8449');
+  messageForm.reset();
+ }catch(err){
+  console.error(err);
+  show('fail', '#c0392b');
+ }finally{
+  button.disabled = false;
+ }
+});
+/* CURRENT YEAR */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

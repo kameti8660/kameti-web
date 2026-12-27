@@ -1,0 +1,1417 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKKT Kameti | Muumini Login</title>
+
+    <style>
+        
+:root {
+    --primary: #082b59;
+    --primary-light: #1255a0;
+    --accent: #d5a441;
+    --background: #f3f6fb;
+    --white: #ffffff;
+    --text: #233247;
+    --muted: #778397;
+    --border: #e1e7f0;
+    --success: #16834a;
+    --danger: #d93636;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 10%, #dceaff, transparent 35%),
+        linear-gradient(135deg, #eef3fa, #f8fafc);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-rows: 1fr auto;
+    background: var(--white);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(8, 43, 89, .15);
+    border: 1px solid rgba(255,255,255,.8);
+}
+
+/* HEADER / LEFT PANEL */
+
+.auth-header {
+    grid-column: 1;
+    grid-row: 1;
+    background:
+        linear-gradient(145deg, rgba(5, 31, 66, .96), rgba(15, 75, 139, .94)),
+        #082b59;
+    color: white;
+    padding: 65px 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-header::before,
+.auth-header::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-header::before {
+    width: 350px;
+    height: 350px;
+    top: -150px;
+    left: -140px;
+}
+
+.auth-header::after {
+    width: 280px;
+    height: 280px;
+    bottom: -130px;
+    right: -100px;
+}
+
+.church-logo {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 43px;
+    font-weight: 800;
+    color: white;
+    border: 2px solid var(--accent);
+    background: rgba(255,255,255,.09);
+    box-shadow: 0 0 0 9px rgba(255,255,255,.04);
+    position: relative;
+    z-index: 1;
+}
+
+.auth-header h1 {
+    font-size: 22px;
+    line-height: 1.5;
+    letter-spacing: .5px;
+    max-width: 330px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-header p {
+    color: #f2c96d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-top: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-header::selection {
+    background: var(--accent);
+}
+
+/* RIGHT CONTENT */
+
+.auth-content {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 48px 55px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: white;
+}
+
+.tabs {
+    display: flex;
+    background: #f0f4f9;
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 32px;
+    border: 1px solid #e8edf4;
+}
+
+.tab-button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 14px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 9px;
+    transition: .25s ease;
+}
+
+.tab-button.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 5px 13px rgba(8,43,89,.18);
+}
+
+.form-title {
+    font-size: 27px;
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 9px;
+    letter-spacing: -.5px;
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 27px;
+}
+
+.form-section {
+    display: none;
+}
+
+.form-section.active {
+    display: block;
+    animation: appear .35s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* INPUTS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 9px;
+    color: #34445b;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #f9fbfe;
+    font-size: 13px;
+    color: var(--text);
+    transition: .25s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(18,85,160,.09);
+    background: white;
+}
+
+.form-group input::placeholder {
+    color: #a5afbd;
+}
+
+.input-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: var(--primary-light);
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* BUTTONS */
+
+.main-button {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: .25s;
+    box-shadow: 0 7px 18px rgba(8,43,89,.15);
+}
+
+.main-button:hover {
+    background: linear-gradient(135deg, #061e40, #0c4380);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(8,43,89,.22);
+}
+
+.main-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MESSAGES */
+
+.message {
+    display: none;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.message.success {
+    display: block;
+    color: var(--success);
+    background: #eaf8ef;
+    border: 1px solid #c4e9d0;
+}
+
+.message.error {
+    display: block;
+    color: var(--danger);
+    background: #fff0f0;
+    border: 1px solid #f3c4c4;
+}
+
+.message.info {
+    display: block;
+    color: #175b99;
+    background: #edf6ff;
+    border: 1px solid #c8e2fa;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* DIVIDER & LINKS */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #a0aec0;
+    font-size: 10px;
+    font-weight: 800;
+    margin: 24px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+    color: var(--primary-light);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+/* SECURITY */
+
+.security-note {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.8;
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid #edf1f5;
+}
+
+/* FOOTER */
+
+.auth-footer {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: center;
+    padding: 17px;
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid #edf1f5;
+}
+
+.auth-footer strong {
+    color: var(--primary);
+}
+
+/* TABLET */
+
+@media(max-width: 800px) {
+    .auth-container {
+        max-width: 550px;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .auth-header {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 35px 25px;
+    }
+
+    .church-logo {
+        width: 75px;
+        height: 75px;
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .auth-header h1 {
+        font-size: 17px;
+    }
+
+    .auth-header p {
+        font-size: 10px;
+        margin-top: 8px;
+    }
+
+    .auth-content {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 35px 35px;
+    }
+
+    .auth-footer {
+        grid-row: 3;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+    body {
+        padding: 15px 10px;
+        align-items: flex-start;
+    }
+
+    .auth-container {
+        border-radius: 16px;
+        min-height: auto;
+    }
+
+    .auth-header {
+        padding: 30px 18px;
+    }
+
+    .auth-header h1 {
+        font-size: 15px;
+    }
+
+    .auth-content {
+        padding: 27px 20px;
+    }
+
+    .form-title {
+        font-size: 23px;
+    }
+
+    .form-description {
+        font-size: 12px;
+    }
+
+    .form-group input {
+        padding: 14px;
+    }
+
+    .tab-button {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .security-note {
+        margin-top: 23px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <header class="auth-header">
+        <div class="church-logo">K</div>
+
+        <h1>KKKT USH. SHIA MTAA WA KAMETI</h1>
+        <p>MUUMINI PORTAL</p>
+    </header>
+
+    <main class="auth-content">
+
+        <div class="tabs" id="tabs">
+            <button class="tab-button active" id="loginTab">
+                INGIA
+            </button>
+
+            <button class="tab-button" id="signupTab">
+                JISAJILI
+            </button>
+        </div>
+
+        <div id="authMessage" class="message"></div>
+
+        <!-- =========================
+             LOGIN SECTION
+        ========================== -->
+
+        <section class="form-section active" id="loginSection">
+
+            <h2 class="form-title">Karibu Tena!</h2>
+
+            <p class="form-description">
+                Ingia kwenye akaunti yako ili uweze kupata huduma za muumini.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+    <label for="loginFirstName">Jina la kwanza</label>
+    <input
+        type="text"
+        id="loginFirstName"
+        placeholder="Ingiza jina lako la kwanza"
+        autocomplete="given-name"
+        required
+    >
+</div>
+
+<div class="form-group">
+    <label for="loginLastName">Jina la ukoo</label>
+    <input
+        type="text"
+        id="loginLastName"
+        placeholder="Ingiza jina lako la ukoo"
+        autocomplete="family-name"
+        required
+    >
+</div>
+<div class="form-group">
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Ingiza password yako"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="loginPassword"
+                        >
+                            ONYESHA
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="main-button" id="loginBtn">
+                    INGIA KWENYE AKAUNTI
+                </button>
+
+            </form>
+
+            <div class="divider">AU</div>
+
+            <p class="form-description" style="text-align:center;margin:0;">
+                Huna akaunti bado?
+                <a href="#" class="back-link" id="goSignup">
+                    Tengeneza akaunti mpya
+                </a>
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             SIGNUP SECTION
+        ========================== -->
+
+        <section class="form-section" id="signupSection">
+
+            <h2 class="form-title">Fungua Akaunti</h2>
+
+            <p class="form-description">
+                Thibitisha taarifa zako kama zilivyo kwenye fomu ya usajili
+                wa muumini.
+            </p>
+
+            <!-- HATUA YA KWANZA -->
+
+            <form id="verificationForm">
+
+                <div id="verificationFields">
+
+                    <div class="form-group">
+                        <label for="firstName">Jina la kwanza</label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            placeholder="Jina la kwanza"
+                            autocomplete="given-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="middleName">Jina la kati</label>
+                        <input
+                            type="text"
+                            id="middleName"
+                            placeholder="Jina la kati"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Jina la ukoo</label>
+                        <input
+                            type="text"
+                            id="lastName"
+                            placeholder="Jina la ukoo"
+                            autocomplete="family-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthYear">Mwaka wa kuzaliwa</label>
+                        <input
+                            type="number"
+                            id="birthYear"
+                            placeholder="Mfano: 1998"
+                            min="1900"
+                            max="2100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buildingCardNumber">
+                            Namba ya kadi ya bahasha ya jengo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="buildingCardNumber"
+                            placeholder="Mfano: 001"
+                            inputmode="numeric"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pledgeCardNumber">
+                            Namba ya kadi ya sadaka ya ahadi
+                        </label>
+
+                        <input
+                            type="text"
+                            id="pledgeCardNumber"
+                            placeholder="Mfano: 001"
+                            inputmode="numeric"
+                            required
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="main-button"
+                        id="verifyBtn"
+                    >
+                        HAKIKI TAARIFA ZANGU
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- HATUA YA PILI -->
+
+            <form id="signupForm" class="hidden">
+
+                <div id="passwordFields">
+
+                    <div class="form-group">
+                        <label for="newPassword">
+                            Tengeneza Password
+                        </label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="password"
+                                id="newPassword"
+                                placeholder="Angalau herufi 8"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="newPassword"
+                            >
+                                ONYESHA
+                            </button>
+                        </div>
+
+                        <p class="input-hint">
+                            Tumia password ambayo ni rahisi kwako kukumbuka.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            Thibitisha Password
+                        </label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Rudia password yako"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="confirmPassword"
+                            >
+                                ONYESHA
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="main-button" id="createAccountBtn">
+                        TENGENEZA AKAUNTI
+                    </button>
+
+                    <a href="#" class="back-link" id="backToVerification">
+                        Rudi kurekebisha taarifa
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <p class="security-note">
+            Mfumo wa KKKT SHIA KAMETI.
+            Taarifa zako zinahifadhiwa kwenye kivinjari hiki.
+        </p>
+
+    </main>
+
+    <footer class="auth-footer">
+        Â© <span id="currentYear"></span>
+        <strong>KKKT SHIA KAMETI</strong>
+        | Haki zote zimehifadhiwa.
+    </footer>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =====================================
+    // SETTINGS
+    // =====================================
+
+    const MEMBERS_KEY = "kkkt_washarika";
+    const ACCOUNTS_KEY = "kkkt_accounts";
+
+    let verifiedMember = null;
+
+    const loginSection = document.getElementById("loginSection");
+    const signupSection = document.getElementById("signupSection");
+
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+
+    const messageBox = document.getElementById("authMessage");
+
+    const verificationForm = document.getElementById("verificationForm");
+    const signupForm = document.getElementById("signupForm");
+    const loginForm = document.getElementById("loginForm");
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    // =====================================
+    // LOCAL STORAGE FUNCTIONS
+    // =====================================
+
+    function getMembers() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem(MEMBERS_KEY)
+            );
+
+            return Array.isArray(data) ? data : [];
+
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function getAccounts() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem(ACCOUNTS_KEY)
+            );
+
+            return Array.isArray(data) ? data : [];
+
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveAccounts(accounts) {
+        localStorage.setItem(
+            ACCOUNTS_KEY,
+            JSON.stringify(accounts)
+        );
+    }
+
+
+    // =====================================
+    // MESSAGE FUNCTION
+    // =====================================
+
+    function showMessage(message, type = "info") {
+
+        messageBox.textContent = message;
+
+        messageBox.className = "message " + type;
+
+        messageBox.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+
+    function clearMessage() {
+        messageBox.textContent = "";
+        messageBox.className = "message";
+    }
+
+
+    // =====================================
+    // NORMALIZE TEXT
+    // =====================================
+
+    function normalizeName(value) {
+        return String(value || "")
+            .trim()
+            .replace(/\s+/g, " ")
+            .toLowerCase();
+    }
+
+    function normalizeCard(value) {
+        return String(value || "").trim();
+    }
+
+    function getFullName(member) {
+        return [
+            member.firstName,
+            member.middleName,
+            member.lastName
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
+    }
+
+
+    // =====================================
+    // SWITCH BETWEEN LOGIN AND SIGNUP
+    // =====================================
+
+    function switchTab(tab) {
+
+        clearMessage();
+
+        if (tab === "login") {
+
+            loginSection.classList.add("active");
+            signupSection.classList.remove("active");
+
+            loginTab.classList.add("active");
+            signupTab.classList.remove("active");
+
+        } else {
+
+            loginSection.classList.remove("active");
+            signupSection.classList.add("active");
+
+            loginTab.classList.remove("active");
+            signupTab.classList.add("active");
+        }
+    }
+
+    loginTab.addEventListener("click", function () {
+        switchTab("login");
+    });
+
+    signupTab.addEventListener("click", function () {
+        switchTab("signup");
+    });
+
+    document.getElementById("goSignup").addEventListener("click", function (e) {
+        e.preventDefault();
+        switchTab("signup");
+    });
+
+
+    // =====================================
+    // SHOW / HIDE PASSWORD
+    // =====================================
+
+    document.querySelectorAll(".password-toggle").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const input = document.getElementById(
+                this.dataset.target
+            );
+
+            if (input.type === "password") {
+                input.type = "text";
+                this.textContent = "FICHA";
+            } else {
+                input.type = "password";
+                this.textContent = "ONYESHA";
+            }
+
+        });
+
+    });
+
+
+    // =====================================
+    // PASSWORD HASHING
+    // =====================================
+
+    async function hashPassword(password, saltText = null) {
+
+        if (!window.crypto || !crypto.subtle) {
+            throw new Error(
+                "Web Crypto haipatikani. Fungua mfumo kupitia localhost au HTTPS."
+            );
+        }
+
+        const encoder = new TextEncoder();
+
+        let salt;
+
+        if (saltText) {
+
+            const binary = atob(saltText);
+
+            salt = Uint8Array.from(
+                binary,
+                character => character.charCodeAt(0)
+            );
+
+        } else {
+
+            salt = crypto.getRandomValues(
+                new Uint8Array(16)
+            );
+
+        }
+
+        const key = await crypto.subtle.importKey(
+            "raw",
+            encoder.encode(password),
+            "PBKDF2",
+            false,
+            ["deriveBits"]
+        );
+
+        const derivedBits = await crypto.subtle.deriveBits(
+            {
+                name: "PBKDF2",
+                salt: salt,
+                iterations: 100000,
+                hash: "SHA-256"
+            },
+            key,
+            256
+        );
+
+        const hashArray = new Uint8Array(derivedBits);
+
+        const hashBase64 = btoa(
+            String.fromCharCode(...hashArray)
+        );
+
+        return {
+            salt: btoa(
+                String.fromCharCode(...salt)
+            ),
+            hash: hashBase64
+        };
+    }
+
+
+    // =====================================
+    // STEP 1: VERIFY MEMBER
+    // =====================================
+
+   verificationForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    clearMessage();
+
+    const firstName = document.getElementById("firstName").value.trim();
+    const middleName = document.getElementById("middleName").value.trim();
+    const lastName = document.getElementById("lastName").value.trim();
+
+    const birthYear = document.getElementById("birthYear").value;
+
+    const buildingCardNumber =
+        document.getElementById("buildingCardNumber").value.trim();
+
+    const pledgeCardNumber =
+        document.getElementById("pledgeCardNumber").value.trim();
+
+    if (
+        !firstName ||
+        !middleName ||
+        !lastName ||
+        !birthYear ||
+        !buildingCardNumber ||
+        !pledgeCardNumber
+    ) {
+        showMessage(
+            "Tafadhali jaza taarifa zote zinazohitajika.",
+            "error"
+        );
+        return;
+    }
+
+    const year = Number(birthYear);
+
+    if (
+        !Number.isInteger(year) ||
+        year < 1900 ||
+        year > new Date().getFullYear()
+    ) {
+        showMessage(
+            "Tafadhali weka mwaka sahihi wa kuzaliwa.",
+            "error"
+        );
+        return;
+    }
+
+    const verifyButton = document.getElementById("verifyBtn");
+
+    verifyButton.disabled = true;
+    verifyButton.textContent = "INATHIBITISHA TAARIFA...";
+
+    try {
+
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/muumini/verify",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    firstName,
+                    middleName,
+                    lastName,
+                    birthYear: year,
+                    buildingCardNumber,
+                    pledgeCardNumber
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            verifiedMember = null;
+
+            showMessage(
+                result.message || "Taarifa hazijathibitishwa.",
+                "error"
+            );
+
+            return;
+        }
+
+        verifiedMember = result.member;
+
+        document.getElementById("verificationFields")
+            .classList.add("hidden");
+
+        signupForm.classList.remove("hidden");
+
+        showMessage(
+            "Hongera! Taarifa zako zimethibitishwa. Sasa tengeneza password yako.",
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error("MUUMINI VERIFY ERROR:", error);
+
+        showMessage(
+            "Imeshindikana kuwasiliana na mfumo. Hakikisha backend inaendelea kufanya kazi.",
+            "error"
+        );
+
+    } finally {
+
+        verifyButton.disabled = false;
+        verifyButton.textContent = "THIBITISHA TAARIFA";
+
+    }
+
+});
+    // =====================================
+    // STEP 2: CREATE ACCOUNT
+    // =====================================
+
+signupForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+    clearMessage();
+
+    if (!verifiedMember) {
+        showMessage(
+            "Tafadhali hakiki taarifa zako kwanza.",
+            "error"
+        );
+        return;
+    }
+
+    const password =
+        document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    if (password.length < 8) {
+        showMessage(
+            "Password lazima iwe na angalau herufi 8.",
+            "error"
+        );
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showMessage(
+            "Password ulizoweka hazifanani.",
+            "error"
+        );
+        return;
+    }
+
+    const createButton =
+        document.getElementById("createAccountBtn");
+
+    createButton.disabled = true;
+    createButton.textContent = "INATENGENEZA AKAUNTI...";
+
+    try {
+
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/muumini/register",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    memberId: verifiedMember.id,
+                    password: password
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            showMessage(
+                result.message || "Imeshindikana kutengeneza akaunti.",
+                "error"
+            );
+            return;
+        }
+
+        const firstName = verifiedMember.firstName;
+        const lastName = verifiedMember.lastName;
+
+        verifiedMember = null;
+
+        signupForm.reset();
+        verificationForm.reset();
+
+        signupForm.classList.add("hidden");
+
+        document.getElementById("verificationFields")
+            .classList.remove("hidden");
+
+        showMessage(
+            "Hongera! Akaunti yako imehifadhiwa kwenye mfumo kikamilifu.",
+            "success"
+        );
+
+        setTimeout(() => {
+
+            switchTab("login");
+
+            document.getElementById("loginFirstName").value = firstName;
+            document.getElementById("loginLastName").value = lastName;
+
+            showMessage(
+                "Akaunti yako ipo tayari. Ingiza password yako ili kuendelea.",
+                "success"
+            );
+
+        }, 1800);
+
+    } catch (error) {
+
+        console.error("MUUMINI REGISTER ERROR:", error);
+
+        showMessage(
+            "Imeshindikana kuwasiliana na server. Hakikisha backend inaendelea kufanya kazi.",
+            "error"
+        );
+
+    } finally {
+
+        createButton.disabled = false;
+        createButton.textContent = "TENGENEZA AKAUNTI";
+
+    }
+
+});
+
+
+    // =====================================
+    // BACK TO VERIFICATION
+    // =====================================
+
+    document.getElementById("backToVerification")
+        .addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            signupForm.classList.add("hidden");
+
+            document.getElementById("verificationFields")
+                .classList.remove("hidden");
+
+            clearMessage();
+
+        });
+
+
+    // =====================================
+// STEP 3: LOGIN KUPITIA MONGODB API
+// =====================================
+
+loginForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    clearMessage();
+
+    const firstName =
+        document.getElementById("loginFirstName").value.trim();
+
+    const lastName =
+        document.getElementById("loginLastName").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    const loginButton =
+        document.getElementById("loginBtn");
+
+    if (!firstName || !lastName || !password) {
+
+        showMessage(
+            "Tafadhali ingiza jina la kwanza, jina la ukoo na password.",
+            "error"
+        );
+
+        return;
+    }
+
+    loginButton.disabled = true;
+    loginButton.textContent = "INAKAGUA AKAUNTI...";
+
+    try {
+
+        const response = await fetch(
+            "https://kms-api-f5rm.onrender.com/api/muumini/login",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    firstName: firstName,
+                    lastName: lastName,
+                    password: password
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            showMessage(
+                result.message || "Majina au password si sahihi.",
+                "error"
+            );
+
+            return;
+        }
+
+        // HIFADHI SESSION YA MUUMINI
+
+        sessionStorage.setItem(
+            "muuminiToken",
+            result.token
+        );
+
+        sessionStorage.setItem(
+            "muuminiName",
+            result.fullName
+        );
+
+        sessionStorage.setItem(
+            "muuminiMemberId",
+            result.memberId
+        );
+
+        showMessage(
+            "Umeingia kikamilifu. Tunaelekeza kwenye ukurasa wako...",
+            "success"
+        );
+
+        setTimeout(function () {
+
+            window.location.replace("muumini_portal.html");
+
+        }, 900);
+
+    } catch (error) {
+
+        console.error("MUUMINI LOGIN ERROR:", error);
+
+        showMessage(
+            "Imeshindikana kuwasiliana na server. Hakikisha backend inaendelea kufanya kazi.",
+            "error"
+        );
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = "INGIA KWENYE AKAUNTI";
+
+    }
+
+});
+
+});
+</script>
+
+</body>
+</html>
+
+
+
