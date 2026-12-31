@@ -173,7 +173,7 @@ input[type=file]{font-size:14px}
       <div class="section-title"><i class="fa-solid fa-location-dot"></i> 3. TAARIFA ZA KIJIOGRAFIA</div>
       <div class="grid">
         <div class="field"><label>Mtaa / Kanda ya Kanisa unapoishi <span class="required">*</span></label><input name="zone_parish" required placeholder="Mf. Kanda ya Kaskazini"></div>
-        <div class="field"><label>Jumuiya</label><select name="jumuia" id="jumuia"><option value="">-- Chagua Jumuiya --</option></select></div>
+        <div class="field"><label>Jumuiya</label><select name="jumuiya" id="jumuia"><option value="">-- Chagua Jumuiya --</option></select></div>
         <div class="field"><label>Namba ya Bahasha ya Jengo</label><input name="building_card_number" inputmode="numeric" pattern="[0-9]*"></div>
         <div class="field"><label>Namba ya Bahasha ya Ahadi</label><input name="pledge_card_number" inputmode="numeric" pattern="[0-9]*"></div>
       </div>
@@ -437,7 +437,7 @@ if(!$("#dataConsent").checked){ showNotice("Tafadhali kubali ridhaa kabla ya kut
         fatherName:value("father_name"),motherName:value("mother_name"),isDisabled:checked("is_disabled"),
         maritalStatus:value("marital_status"),spouseName:value("spouse_name"),spousePhone:value("spouse_phone"),
         phone:value("phone"),email:value("email"),postalAddress:value("postal_address"),
-        residentialAddress:value("residential_address"),zoneParish:value("zone_parish"),jumuia:value("jumuia"),
+        residentialAddress:value("residential_address"),zoneParish:value("zone_parish"),jumuiya:value("jumuia"),
         buildingCardNumber:value("building_card_number"),pledgeCardNumber:value("pledge_card_number"),
         occupation:value("occupation"),membershipStatus:checked("membership_status",""),
         isBaptized:checked("is_baptized"),baptismDate:checked("is_baptized")==="Ndiyo"?value("baptism_date"):"",
