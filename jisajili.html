@@ -333,7 +333,22 @@ document.addEventListener("DOMContentLoaded", () => {
   nextBtn.addEventListener("click",()=>{if(validateStep())showStep(Math.min(currentStep+1,sections.length-1));});
   backBtn.addEventListener("click",()=>showStep(Math.max(currentStep-1,0)));
 
+  // Maneno ya hali ya ndoa kulingana na jinsia
+  function updateMaritalLabels() {
+    const gender = value("gender"); // "Mume" au "Mke"
+    const labels = {
+      Mume: ["Sijaoa", "Nimeoa", "Mgane", "Talaka"],
+      Mke:  ["Sijaolewa", "Nimeolewa", "Mjane", "Talaka"]
+    }[gender] || ["Sijaoa / Sijaolewa", "Nimeoa / Nimeolewa", "Mjane / Mgane", "Talaka"];
 
+    // options[0] ni "-- Chagua --", kwa hiyo tunaanzia ya pili
+    labels.forEach((text, i) => {
+      $("#maritalStatus").options[i + 1].textContent = text;
+    });
+  }
+
+  form.elements["gender"].addEventListener("change", updateMaritalLabels);
+  form.addEventListener("reset", () => setTimeout(updateMaritalLabels, 0));
 
   // Sehemu zinazoonekana kulingana na majibu
   $("#maritalStatus").addEventListener("change",e=>$("#spouseBox").style.display=e.target.value==="Ameoa/Ameolewa"?"block":"none");
